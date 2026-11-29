@@ -21,5 +21,6 @@ else
   git commit -m "chore(learning): weekly english-errors update" || { echo "ERROR: commit failed"; exit 1; }
 fi
 
+git pull --rebase --autostash origin master || { echo "ERROR: rebase failed"; exit 1; }
 git push origin HEAD || { echo "ERROR: push failed"; exit 1; }
 echo "OK"

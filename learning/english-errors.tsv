@@ -1,0 +1,159 @@
+#separator:tab
+#html:false
+#columns:Date	Original	Corrected	Note
+2026-11-23	before commit	before committing	After a preposition like "before", use the -ing form of the verb.
+2026-11-23	see the last changes	see the latest changes	"Latest" means most recent; "last" means final.
+2026-11-23	go to the main	go to main	A branch name like "main" takes no article.
+2026-11-23	than create a new branch	then create a new branch	"Then" shows sequence; "than" is for comparisons.
+2026-11-23	close the https://github.com/.../pull/22	close https://github.com/.../pull/22	Do not put "the" directly before a URL; say "close the PR at <URL>" or just "close <URL>".
+2026-11-23	you dont need do anything	you don't need to do anything	need + to + base verb
+2026-11-23	lets verify if	let's verify whether	use whether for alternatives after verify
+2026-11-23	scrolldown not works	scrolling down doesn't work	Use "doesn't" + verb for negatives in present simple; "scroll down" is a verb, "scrolling" is the noun form
+2026-11-23	look that case	look at that case	look takes the preposition at before an object
+2026-11-23	when the glossary was loaded?	when was the glossary loaded?	invert subject and auxiliary in questions
+2026-11-23	where I need this?	where do I need this?	use do-support in wh- questions with simple present
+2026-11-23	where define the name?	where is the name defined?	passive question: where + is + subject + past participle
+2026-11-23	execute in Local, CI and Job on Databricks	execute it locally, in CI, and as a job on Databricks	use adverb locally and an object pronoun after execute
+2026-11-23	the button Repair prompts must to show normal as the other buttons	the Repair prompts button must look normal, like the other buttons	no "to" after modal must; "look like" for appearance
+2026-11-23	up the button	move the button up	"up" is not a verb here; use move + object + up
+2026-11-23	the bellow part	the part below	bellow = shout; below = under; adjective goes after: the part below
+2026-11-23	notnecessary to show email here	it is not necessary to show the email here	not necessary is two words; add subject it is and article the
+2026-11-23	rules doesnot make sense stay here	rules do not make sense here	does not is two words; plural rules takes do not; drop extra verb stay
+2026-11-23	the both path must to keep unedit	both paths must stay uneditable	no "the" before both; plural paths; no "to" after must; unedit is not a word: uneditable
+2026-11-23	the button validate, act as a sync now	the Validate button acts as Sync now	third-person -s (acts); name before noun: the Validate button
+2026-11-23	if updated the name in Profile, must update there	if the name is updated in Profile, it must be updated there too	Conditional clauses need a subject and a passive verb: if the name is updated
+2026-11-23	the user ID must to show in Profile	the user ID must be shown in Profile	Modal verbs take a bare infinitive (no to); use the passive: be shown
+2026-11-23	still this page is not good	this page is still not good	Put "still" after the verb be: is still
+2026-11-23	still this page is not good	this page is still not good	Put "still" after the verb be: is still
+2026-11-23	de suggestions of imporvements	give suggestions for improvements	Use the verb "give"; spell "improvements"; "suggestions for" an action
+2026-11-23	gere images and show me	generate images and show me them	Spell "generate" in English (not Portuguese "gere")
+2026-11-23	create a issue	create an issue	Use "an" before a vowel sound: an issue
+2026-11-23	create a issue	create an issue	Use "an" before a vowel sound: an issue
+2026-11-23	show maximum 2, after scroll	show a maximum of 2, then scroll	Use "a maximum of" before a number; use "then" for the next step
+2026-11-23	maximum 2 in whole session Live transcript	a maximum of 2 in the whole Live transcript section	"Section" is a part of a page; "session" is a period of time. Add articles: a maximum of, the whole
+2026-11-23	this feature must to show in Live transcript session	this feature must be shown in the Live transcript section	Modal verbs take a bare infinitive (no to); use the passive "be shown"; "section" is part of a page
+2026-11-23	improve the transcript also must to keep maximum 2 models	Improve the transcript must also keep a maximum of 2 models	Modal verbs take a bare infinitive (no to); put "also" after the modal; use "a maximum of"
+2026-11-23	if toggle off, than whole session is unable	if the toggle is off, then the whole section is disabled	"then" (next/consequence) vs "than" (comparison); "section" = part of a page; "disabled" for UI controls ("unable" needs a person)
+2026-11-23	create a issue	create an issue	Use "an" before a vowel sound: an issue
+2026-11-23	exatcly	exactly	Spelling: e-x-a-c-t-l-y
+2026-11-23	create issue	create an issue	Countable nouns need an article: an issue
+2026-11-23	move MCP to here	move MCP here	"here" is an adverb; do not use "to" before it
+2026-11-23	create issue for this, mic pattern	create an issue for this: the mic pattern	Countable nouns need an article: an issue
+2026-11-23	create a issue: in about tab	create an issue: in the About tab	Use "an" before a vowel sound; use "the" before a specific tab
+2026-11-23	create issue: quero mais options no focus mode	create an issue: I want more options in Focus mode	Countable nouns need an article: an issue
+2026-11-24	open issue	open an issue	Use the article "an" before a singular countable noun.
+2026-11-24	the default of the app	the app's default	Use the possessive (the app's default) instead of "the default of the app".
+2026-11-24	image is not	the image is not	A singular countable noun as a subject needs an article.
+2026-11-24	use a diff color	use a different color	Write "different" in full; "diff" is informal shorthand.
+2026-11-24	analyze if is following	analyze whether it is following	Use "whether" (not "if") for indirect questions, and add the subject "it" after it.
+2026-11-24	the pattern blueprint	the blueprint pattern	In English, the modifier (noun adjunct) comes before the head noun: "blueprint pattern".
+2026-11-24	geive images	give images	Spelling: "give" has no "e" after the g.
+2026-11-24	voice recodnition	voice recognition	Spelling: "recognition" is spelled with "g", not "d".
+2026-11-24	must to do in android	must be done on Android	After "must", use the bare verb with no "to"; use the passive "be done" when the subject is the thing being done.
+2026-11-24	in android or desktop	on Android or desktop	Use "on" with platforms and devices: on Android, on the desktop.
+2026-11-24	can redefine any moment	can redo it at any moment	Use "at any moment" or "at any time"; "redefine" means change a definition, so use "redo" or "re-record".
+2026-11-24	the same android option, merge, rename	the same Android options: merge, rename	Use the plural "options" for a list of several choices.
+2026-11-24	oforget voice to delete	change "Forget voice" to "Delete"	Spelling: "forget" (no leading "o"); use "change X to Y" to ask for a rename.
+2026-11-24	donwload	download	Spelling: "download" = "down" + "load".
+2026-11-24	except a option to donwload	except an option to download	Use "an" before a vowel sound: an option.
+2026-11-24	What it does by model	what it does, for each model	Use "for each" (or "per") to mean one item at a time; "by" means "made by" or "grouped by".
+2026-11-24	this page is so ungly	this page is so ugly	Spelling: "ugly" has no "n".
+2026-11-24	read all documentations from the meeting memory	read all the Meeting Memory documentation	"Documentation" is uncountable: no plural "s"; use "the X documentation" instead of "documentations from the X".
+2026-11-24	ugly and tough to work	ugly and hard to work with	"Work with" needs "with" when you mean using something; "hard" is more natural than "tough" here.
+2026-11-24	to improve ui and ux	to improve the UI and UX	Use "the" before a specific UI/UX you are talking about.
+2026-11-24	I dont like	I don't like	Contraction: "don't" needs an apostrophe (do + not).
+2026-11-24	in granolla in this part	in Granola, this part	Spelling: the app is "Granola" (one l); product names start with a capital letter.
+2026-11-24	I want meeting memory like this	I want Meeting Memory to be like this	"Want X to be like Y" needs the infinitive "to be".
+2026-11-24	use X to to this	use X to do this	Typo: the verb is "do" ("to do this"); do not repeat "to".
+2026-11-24	I will send to you all recipts	I will send you all the recipes	"Send" takes the person directly ("send you"); spelling: "recipes" (a receipt is a proof of payment).
+2026-11-24	all issues related the desktop	all the issues related to the desktop	"Related" takes "to": related to X.
+2026-11-24	you must to improve them	you must improve them	After "must", use the bare verb with no "to".
+2026-11-24	to me easy to haiku implement them	to make them easy for Haiku to implement	Use "make X easy for Y to do"; "me" was a typo for "make".
+2026-11-24	read all issues related the desktop on github from meeting memory, after read the context files	Read all GitHub issues related to desktop in the meeting memory repo, then read the context files.	Article before a specific noun phrase; 'from X' → 'in the X repo'; 'after' as conjunction needs a clause or 'then'.
+2026-11-24	actually you mustyou aihub/claude-haiku-5.5	Actually, you must use aihub/claude-haiku-5.5.	After must the base verb follows: must use.
+2026-11-24	actually you mustyou aihub/claude-haiku-5.5	Actually, you must use aihub/claude-haiku-5.5.	After must the base verb follows: must use.
+#separator	#html	#columns	4
+#html	true
+#columns	Date	Original	Corrected	Note
+2026-11-24	implement all issues related desktop	implement all issues related to the desktop	"related + noun" needs "to": related to the desktop
+2026-11-24	do the git pull from the main	do a git pull from main	Use "a" with "git pull"; branch names like main take no article.
+2026-11-24	but after show me	and afterwards show me	Use "afterwards" (adverb) for sequence; "after" needs an object.
+2026-11-24	the last changes without commit	the latest uncommitted changes	"Latest" = most recent; "uncommitted" is the adjective form.
+2026-11-24	I need to review	I need to review them	"Review" is transitive here and needs an object.
+2026-11-24	just save me progress	just save my progress	Use the possessive "my" before a noun, not the object pronoun "me".
+2026-11-24	after analyse	after analyzing	After a preposition, use the -ing form of the verb.
+2026-11-24	do checkout to the main	check out the main branch	"Check out" is the verb (two words); "checkout" is the noun. No "do" or "to" needed.
+2026-11-24	add thinking from	add everything from	"thinking" (reasoning) is not "things"/"everything"; use "everything from X into Y".
+2026-11-24	create branch for this	create a branch for this	Use the article "a" before a singular countable noun (a branch).
+2026-11-24	after give me the git commands	then give me the git commands	Use "then" (or "afterwards") for the next step; "after" needs an object (after that).
+2026-11-24	until PR	up to the PR	"Until" is for time; use "up to" for a point in a sequence, and add "the".
+2026-11-24	which validation I can run?	which validations can I run?	In questions, put the auxiliary before the subject (can I); use the plural for several options.
+2026-11-24	check if is possible to move	check if it is possible to move	English needs an explicit subject: "if it is possible", not "if is possible".
+2026-11-24	I want single standards source	I want a single standards source	Use the article "a" before a singular countable noun.
+2026-11-25	paraments	parameters	Spelling: "parameters" (para-me-ters).
+2026-11-25	recommentqion	recommendation	Spelling: "recommendation" (re-com-men-da-tion).
+2026-11-25	are your already have PR?	Do you already have a PR?	Use "do" (not "are") with the verb "have" in questions; add the article "a".
+2026-11-25	git commnands	git commands	Spelling: "commands" has one "n" before "d" (com-mands).
+2026-11-25	atommiccommits	atomic commits	Spelling: "atomic" has one "m"; separate the two words.
+2026-11-25	give the pr createion	give the PR creation command	Spelling: "creation" (create → creation, drop the final "e").
+2026-11-25	after the changed	after the changes	After a preposition use a noun ("the changes"), not a past participle ("the changed").
+2026-11-25	why glossary-check.blocking needs this param?	Why does glossary-check need the blocking param?	In present-simple questions use "does" + base verb: "Why does X need...?", not "why X needs...?".
+2026-11-25	seens unsued	seems unused	Spelling: "seems" (verb seem) and "unused" (un + used).
+2026-11-25	warninig	warning	Spelling: "warning" (warn + ing).
+2026-11-25	the if we have this, than the G01 must to just WARN	if we have this, then G01 must just be WARN	Use "then" (consequence), not "than" (comparison); "must" takes the bare verb: "must be", not "must to".
+2026-11-25	analze the desktop issues	analyze the desktop issues	Spelling: "analyze" has a y between the l and the z.
+2026-11-25	insert metrics md in databricks pages	insert the metrics .md files into Databricks pages	Use "insert into" for putting something inside something else
+2026-11-25	in dev environment	in the dev environment	Use "the" before a specific environment
+2026-11-25	diont use	don't use	Spelling: "don't" = do not
+2026-11-25	use table description	use the table description	Use "the" before a specific, known thing
+2026-11-25	your suggestion to show the metrics	your suggestion for showing the metrics	Use "suggestion for + -ing"
+2026-11-25	the metrics(...) the  in databricks	the metrics (...) in Databricks	Remove the extra "the"
+2026-11-25	let go	let's go	"Let's" = let us (suggestion); "let go" means release
+2026-11-25	where is the best solution?	what is the best solution?	Ask "what" about a choice/option, "where" about a place
+2026-11-25	dektop	desktop	Spelling: desktop
+2026-11-25	be economic	be economical	economic = about the economy; economical = saving money/resources
+2026-11-25	taugh issues	tough issues	Spelling: tough (difficult)
+2026-11-25	only stops when finish all desktop issues	only stop when you have finished all the desktop issues	Imperative uses the base verb (stop); finish needs a subject and tense (you have finished)
+2026-11-25	or when the account used is equal 96%	or when the account usage reaches 96%	Use the noun usage; reaches (not is equal) for a threshold
+2026-11-25	accout usage = 95%	account usage reaches 95%	Spelling: account; use a verb (reaches) instead of =
+2026-11-26	open fomr me	open it for me	Spelling: for; open needs an object (it)
+2026-11-26	profile page is not like as a require	the Profile page is not as required	Use "as required"; drop "like"
+2026-11-26	audio & voice also	Audio & voice isn't either	In a negative sentence use "either", not "also"
+2026-11-26	must to use brand icons	it must use brand icons	After a modal verb (must) use the bare infinitive, no "to"
+2026-11-26	go to the main/remote	go to main and pull from the remote	Branch names like "main" take no article; say what to do with the remote
+2026-11-26	create this files RULES.md	create this RULES.md file	Use singular "file" after "this"; the noun goes after the file name
+2026-11-26	the respectivy models	the respective models	Spelling: "respective" ends in -ive.
+2026-11-26	I want top run in opencode	I want to run it in opencode	"want" is followed by "to" + verb; "top" is a typo. Add the object "it".
+2026-11-26	nut in damin payment	but in the payment domain	Spelling (but, domain); put "the" + noun modifier first: "the payment domain"
+2026-11-26	I can create page	I can create a page	Use "a" before a singular countable noun
+2026-11-26	dev environemnt	dev environment	Spelling: environment
+2026-11-27	We gonna use CI	We are going to use CI	"gonna" needs the verb be: we are going to / we're gonna (informal)
+2026-11-27	at this moment only gonna use pages	for now, we are only going to use Pages	Use "for now" for a temporary decision; add "we are" before "going to"
+2026-11-27	lets planning again this page features	Let's plan this Pages feature again	After "let's" use the base verb (plan), not -ing; "feature" singular here
+2026-11-27	if we add also the glossaries as pages	if we also add the glossaries as Pages	Put "also" before the main verb (also add), not after it
+2026-11-27	only accpetcs changes from github	only accept changes from GitHub	Spelling: accept; imperative uses the base verb (accept), no -s
+2026-11-27	the job not fails	the job does not fail	Negative present simple: does not + base verb (does not fail)
+2026-11-27	I just rewrite	I just rewrote it	Past action: use the past tense (rewrote) and name the object (it)
+2026-11-27	after use /to-tickets creating sub tasks here	after that, use /to-tickets to create sub-tasks here	Purpose after a verb: use "to + base verb" (to create), not -ing; "sub-tasks" with a hyphen
+2026-11-27	how much sub-tasks you gonna create	how many sub-tasks are you going to create	Countable nouns take "how many"; questions need the auxiliary "are you going to"
+2026-11-27	we gonna continue without add catalog	we are going to continue without adding the catalog	After a preposition (without) use the -ing form (adding); "gonna" needs "are": we are going to
+2026-11-27	git revet this commits	git revert these commits	Spelling: revert; plural noun needs "these", not "this"
+2026-11-27	which files do you update?	Which files did you update?	Use the past tense auxiliary 'did' for actions already completed in questions.
+2026-11-27	tb quero q vc evaluate	I also want you to evaluate	Write full words ('I also want you to', not abbreviations 'tb quero q vc') and use English when requesting an evaluation.
+2026-11-28	you must to make all decision without me	you must make all decisions without me	"must" is followed by the base verb, with no "to".
+2026-11-28	so tonight you must work on all android issues	so tonight you must work on all Android issues	Proper nouns and acronyms like "Android" are capitalized.
+2026-11-28	tem authorizqtion	you have authorization	Use "have" for possession and spell "authorization" correctly.
+2026-11-28	execute in this machine weekly	executes on this machine weekly	Subject-verb agreement (a script executes); use 'on' for machines
+2026-11-28	must to remove	must remove	Modal verbs are followed by the bare infinitive, without 'to'
+2026-11-28	llms invalids	invalid LLMs	Adjectives come before the noun and are not pluralized
+2026-11-28	keep only that works	keep only those that work	Use 'those that' with a plural referent; verb agrees with plural
+2026-11-28	must to execute a evaluation	must run an evaluation	Modal + bare infinitive; use 'an' before a vowel sound
+2026-11-28	doesnot matter	doesn't matter	Spelling: 'does not' or the contraction "doesn't"
+2026-11-28	doesnot matter	doesn't matter	Spelling: 'does not' or the contraction "doesn't"
+2026-11-28	again, todos as notifications assim, nao devem mais ser mostradas	Again, all notifications like these should no longer be shown	Start a sentence with a capital letter and a comma after "Again"; "like these" (plural) and "should no longer" for a rule going forward.
+2026-11-28	evaluate all issues a android	evaluate all Android issues	Use the adjective before the noun ("Android issues"); drop the stray article "a".
+2026-11-28	improve the quality description to be easy to haiku implement	improve the quality of their descriptions so that Haiku can implement them easily	"quality of X" needs "of"; use "so that <subject> can <verb>" for purpose; adverb "easily" modifies the verb.
+2026-11-28	only stop when finish everything haiku issues	only stop when you finish all Haiku issues	"finish" needs a subject ("you"), and "all" fits a countable plural better than "everything" here.
+2026-11-29	h0w can I do update?	How can I update?	Spell it with letter o, not zero. Do not use do before a verb after can.
+2026-11-29	I want that english-errors save on	I want the english-errors saved in	Use saved in (not save on) for storing a file in a folder. Use the past participle after want + object.
+2026-11-29	must to do	must do	Modal verbs (must, can, should) take the base verb directly, with no to.

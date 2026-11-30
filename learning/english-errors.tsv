@@ -158,3 +158,12 @@
 2026-11-29	I want that english-errors save on	I want the english-errors saved in	Use saved in (not save on) for storing a file in a folder. Use the past participle after want + object.
 2026-11-29	must to do	must do	Modal verbs (must, can, should) take the base verb directly, with no to.
 2026-11-29	that macos execute each monday	that macOS executes each Monday	Use a singular verb (executes) after a singular subject (macOS). Use each Monday or every Monday, with a capital M.
+2026-11-29	so, not necessary anymore here	so, it's not necessary anymore here	Add the subject (it's) before not necessary. Short statements need a subject.
+2026-11-29	open this file: disable-model-invocation: true no SKILL.md	open this file: disable-model-invocation: true in SKILL.md	Use in (not no) for location. no is Portuguese for in.
+2026-11-29	list skills fro this repo	list skills from this repo	Fix spelling: from, not fro.
+2026-11-30	create me daily today	create my daily for today	Use a possessive (my) before the noun and "for" before the time (for today)
+2026-11-30	create in my anki cards, cards about it	create cards in my Anki deck about this	Put the object (cards) right after the verb; avoid repeating "cards".
+2026-11-30	things relateds	related things	Adjectives have no plural form in English and usually come before the noun.
+2026-11-30	exaples	examples	Spelling: 'example' is e-x-a-m-p-l-e (one m, one p).
+2026-11-30	a better docstrings	better docstrings	Do not put "a" before a plural noun or an uncountable noun; drop the article.
+2026-11-30	use aother name	use another name	Spelling: another

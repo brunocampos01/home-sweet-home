@@ -167,3 +167,192 @@
 2026-11-30	exaples	examples	Spelling: 'example' is e-x-a-m-p-l-e (one m, one p).
 2026-11-30	a better docstrings	better docstrings	Do not put "a" before a plural noun or an uncountable noun; drop the article.
 2026-11-30	use aother name	use another name	Spelling: another
+2026-11-30	sbout	about	Spelling: about.
+2026-11-30	sbout	about	Spelling: about.
+2026-11-30	publish all doamins	publish all domains	Spelling: "domains" (o before a: d-o-m-a-i-n-s)
+2026-11-30	I want use in dev env	I want to use it in the dev env	After "want", use "to" + verb; "use" needs an object (it)
+2026-11-30	you delte publish and draft pages	you delete published and draft pages	Spelling "delete"; past participle "published" works as an adjective before a noun
+2026-11-30	I can not see	I cannot see	"cannot" is usually written as one word
+2026-11-30	complete for me	complete this for me	"Complete" is transitive and needs an object (this/it).
+2026-11-30	we gonna starts this feature	we are going to start this feature	"gonna" is informal for "going to"; after "going to" use the base verb (start, not starts)
+2026-11-30	desta sessoin	desta session	"Session" is spelled s-e-s-s-i-o-n (the -ion ending).
+2026-11-30	move the handoof	move the handoff	Spelling: "handoff" (hand + off)
+2026-11-30	let rewrite	let's rewrite	"Let's" (let us) is the suggestion form; "let" alone means "allow"
+2026-11-30	everythin	everything	Spelling: "everything" ends in -ing
+2026-11-30	related this feature	related to this feature	"Related" takes the preposition "to"
+2026-11-30	let rewrite everythin related this feature	let's rewrite everything related to this feature	"let's" (let us) for suggestions; spelling "everything"; "related" takes "to"
+2026-11-30	do everyting without ai, like this rules are disabled	do everything without AI, as if these rules were disabled	Spelling "everything"; "these" (plural) with "rules"; "as if" + past subjunctive "were" for a hypothetical
+2026-11-30	the D01 must to covarage	D01 must cover	Modal verbs (must, can, should) take the bare infinitive without "to"; use the verb "cover", not the noun "coverage" (also misspelled)
+2026-11-30	nonthing in description-quality must fail	nothing in description-quality must fail	Spelling: "nothing" (no extra n)
+2026-11-30	after talked with data architecture	after talking with the data architecture team	After a preposition (after) use the -ing form
+2026-11-30	identify everyting	identify everything	Spelling "everything"
+2026-11-30	without uses databricks to be more cheap	without using Databricks, to be cheaper	After "without" use -ing; short adjectives take -er (cheaper), not "more"
+2026-11-30	everything related the data-standards	everything related to the data-standards	"related" takes "to" before its object
+2026-11-30	based on what I talked with Rodrigo	based on what I talked about with Rodrigo	"talk" needs "about" before the topic: talk about something with someone
+2026-11-30	I made git pull origin	I ran git pull origin	Use "run" or "do" with commands like git pull, not "make".
+2026-11-30	seens out dated	seems outdated	Spelling: "seems" (seem + s) and "outdated" is one word.
+2026-11-30	but seens out dated	but it seems outdated	After "but" a clause needs its own subject: "but it seems".
+2026-11-30	in muy current workflies	in my current workspace	Spelling: "my" (not "muy"); "workspace" is the IDE or folder view of the project.
+2026-11-30	you must check if the args of the scripts is follow the other feature	you must check whether the script args follow the other features	Use "whether" for yes/no checks; plural subject "args" takes "follow" (no "is"); "the other features" is plural
+2026-11-30	create maximum 3 sub-tasks	create a maximum of 3 sub-tasks	Use "a maximum of" before a number
+2026-11-30	everyting	everything	Spelling: every + thing
+2026-11-30	git checkout to feature/x	check out feature/x	The verb is "check out" (two words) and takes no "to"; "checkout" is the noun/command name
+2026-11-30	but we decided that will be numered	but we decided that they will be numbered	A "that" clause needs its own subject ("they"); spelling: numbered
+2026-11-30	I dont line these names	I don't like these names	Spelling: like (not line); contraction needs an apostrophe: don't
+2026-11-30	I cant identify what is do	I can't tell what they do	"what + subject + verb": what they do; "tell" is more natural than "identify" here
+2026-11-30	evaluate all ard0016	evaluate the whole ADR-0016	Use "the whole" before a single document ("all" is for plural or uncountable nouns); spelling: ADR
+2026-11-30	to check if is adacpted	to check whether it is adapted	A clause needs a subject ("it"); spelling: adapted
+2026-11-30	based on our grill-me	based on our grilling session	"grill-me" is a command name, not a noun; say "grilling session"
+2026-12-01	do my daily	do my daily standup	"Daily" alone is an adjective in English; use "daily standup" or "daily update" for the meeting.
+2026-12-01	before the govaudit on main.py needed	Before, GovAudit in main.py needed	Use "in" for code inside a file; a product name takes no article
+2026-12-01	why not need anymore?	why aren't they needed anymore?	A question needs a subject and an auxiliary (aren't they + past participle)
+2026-12-01	could be use only one	could we use only one	A question with "could" needs a subject (we) and a base verb (use)
+2026-12-01	a context file related these architecture	a context file related to this architecture	"related" takes "to"; "architecture" is singular, so "this"
+2026-12-01	do not commit these context file on git	do not commit these context files to git	Plural noun after "these"; commit something "to" git
+2026-12-01	this is helps how to structure	this helps show how to structure	Do not combine "is" with another verb; "helps" needs a verb before "how"
+2026-12-01	we dont need anymore @src/glossary	we don't need @src/glossary anymore	"anymore" goes at the end of the clause; use the apostrophe in don't
+2026-12-01	and now, this become gov_audit	it has now become gov_audit	Third person needs "has become" (present perfect) for a change that already happened
+2026-12-01	inside the feature/governance_audit should be simplify	the code inside features/governance_audit should be simplified	Passive voice: should be + past participle; the sentence needs a subject
+2026-12-01	the folder checks could be call rules?	Could the checks folder be called rules?	Questions invert the modal (Could ...); passive uses the past participle (called)
+2026-12-01	parser for argumetns of the script	a parser for the script's arguments	Spelling: arguments; use the possessive (the script's) and an article before a countable noun
+2026-12-01	like in deterministic guard	like the deterministic guard	A specific named thing takes "the"; "like" compares nouns without "in"
+2026-12-01	prepare these files to add in glossary/domains/	prepare these files to be added to glossary/domains/	Use "add to" a place, not "add in"; a passive infinitive ("to be added") fits when the files are the object.
+2026-12-01	following the pattern as we made in other *terms.md	following the pattern we used in the other *terms.md files	You "use" or "follow" a pattern, not "make" it; drop "as" before a relative clause.
+2026-12-01	add acronymos in metrics/README.md	add acronyms to metrics/README.md	Spelling: "acronyms" (no extra o). Use "add X to" a file, not "add X in".
+2026-12-01	I just made a merged from another PR	I just merged another PR	"Merge" is the verb itself; do not combine it with "made a ... from".
+2026-12-01	related the metrics	related to the metrics	"Related" takes the preposition "to".
+2026-12-01	to check possible conflits	to check for possible conflicts	Spelling: "conflicts". "Check for" means look for something that may exist.
+2026-12-01	I already push it	I already pushed it	A finished action takes the past tense: "already pushed" (or "I have already pushed it").
+2026-12-01	I expected execute the CI publish-databricks because is changing metrics/ files	I expected the publish-databricks CI to run because it changes metrics/ files	"expect" + object + "to" + verb; a subject ("it") is required before "is"
+2026-12-01	noting happens	nothing happened	Spelling "nothing"; use past tense for a past event
+2026-12-02	analyze what I made yesterday	analyze what I did yesterday	Use "do" (did) for activities and tasks; "make" is for creating things
+2026-12-02	give note	give a note	A singular countable noun (note) needs an article: "a note".
+2026-12-02	check if has issues macos to do now	check if there are macOS issues to do now	Use "there are" to say something exists; put the adjective before the noun ("macOS issues").
+2026-12-02	in settings must to show these icons	Settings must show these icons	After a modal verb (must, can, should) use the bare verb, without "to".
+2026-12-02	I want like this	I want it like this	"want" needs an object: "want it like this".
+2026-12-02	try to imporve this UI/UX	try to improve this UI/UX	Spelling: "improve" (o before v).
+2026-12-02	add some effect when expand	add some effect when it expands	A time clause needs a subject and a conjugated verb: "when it expands" (or "when expanding").
+2026-12-02	I want a better docstrings	I want better docstrings	No "a" before a plural noun (docstrings).
+2026-12-02	argmunts	arguments	Spelling: arguments.
+2026-12-02	Require Databricks warehouse	Requires a Databricks warehouse	Third-person singular subject needs -s; singular countable noun needs an article.
+2026-12-02	documentaoin	documentation	Spelling: documentation.
+2026-12-02	almost everything is using manifest	almost everything uses the manifest	Stative/general facts use simple present; "manifest" needs an article.
+2026-12-02	could be the glossary uses manifest also?	could the glossary use the manifest too?	Yes/no questions invert the modal (could + subject + base verb).
+2026-12-02	in always files related the gov_audit uses Unity Catalog as UC	In all files related to gov_audit, use UC for Unity Catalog	"all" (not "always") for quantity; "related to"; imperative "use" for an instruction.
+2026-12-02	do consolidatoin in AGENTS.md	do the consolidation in AGENTS.md	Spelling: consolidation; use 'the' before a specific known noun.
+2026-12-02	exaplin	explain	Spelling: explain.
+2026-12-02	do everyting	do everything	Spelling: everything.
+2026-12-02	why continue exsiting the context.py?	why does context.py still exist?	Spelling: existing. Ask about persistence with 'still exist': why does X still exist?
+2026-12-02	resolve the any problems there	resolve any problems there	Do not use 'the' before 'any'.
+2026-12-02	to be more optmize the code	to optimize the code	Spelling: optimize. Use the verb directly: to optimize X (not 'to be more optimize').
+2026-12-02	why I have a X here?	why do I have X here?	Questions with 'why' need the auxiliary: why do I have..., not why I have...
+2026-12-02	lets check the rules	let's check the rules	let's = let us (apostrophe); lets = 3rd person of 'to let'.
+2026-12-02	for instnace	for instance	Spelling: instance.
+2026-12-02	where is written the code about this rule?	where is the code for this rule written?	Question word order: where + is + subject + participle. Use 'code for a rule'.
+2026-12-02	the code of each rule should be lives in rules/ in each file family	the code of each rule should live in rules/, in its family's file	After a modal (should), use the base verb: should live (not 'should be lives'). Possessive: its family's file.
+2026-12-02	could be in runner, write?	could be in runner, right?	Tag question: 'right?' (correct), not 'write' (to write).
+2026-12-02	keep these 2 icon	keep these 2 icons	A noun after a number above one takes the plural -s.
+2026-12-02	but fit better the spaces	but make them fit the space better	In English the adverb "better" goes after the object; "space" here is uncountable.
+2026-12-02	resovle all bugs	resolve all bugs	Spelling: "resolve" is r-e-s-o-l-v-e.
+2026-12-02	everyting	everything	Spelling: "everything" = every + thing.
+2026-12-02	relaetd	related	Spelling: "related" is r-e-l-a-t-e-d.
+2026-12-02	related the governance_audit	related to the governance_audit	"Related" takes the preposition "to" before its object.
+2026-12-02	shows templates and Recipes	show templates and recipes	An imperative (a request) uses the base verb without -s.
+2026-12-02	the button delete	the Delete button	In English the name or modifier comes before the noun: "the Delete button".
+2026-12-02	seens that not exists	seems not to exist	"Seem" + to-infinitive; the spelling is "seems".
+2026-12-02	when I mouse hover	when I hover over it with the mouse	"Hover" is the verb: "hover over something".
+2026-12-02	which things meeting memory could be improve the logs?	What could Meeting Memory improve in its logs?	Use "What could X improve in Y": after a modal (could) use the base verb, not "be improve"; "which things" sounds unnatural here.
+2026-12-02	the user must to read faster	the user must read faster	Modal verbs (must, can, should) take the bare infinitive, without "to".
+2026-12-02	and always be shorter	and the answer must always be shorter	A new clause needs its own subject and verb; do not leave the subject implied.
+2026-12-02	maximum 3 bullet points	with at most 3 bullet points	Use "at most N" (or "a maximum of N") before a noun, not bare "maximum N".
+2026-12-02	paste on context	paste it into context	You paste something "into" a place; "paste" also needs its object ("it").
+2026-12-02	recomendation	recommendation	Double m: recommend, recommendation.
+2026-12-02	after recreate the achitecture	after that, recreate the architecture	"After" needs a noun or an -ing verb: after that / after recreating.
+2026-12-02	achitecture	architecture	Spelling: ar-chi-tec-ture (r after a).
+2026-12-02	yeha	yeah	Spelling: yeah (y-e-a-h).
+2026-12-03	ok, you craete the PR	ok, did you create the PR	A yes/no question in the past needs the auxiliary "did" + base verb; spelling: create.
+2026-12-03	on data-harness and in data-workflows	on data-harness and on data-workflows	Keep the same preposition for parallel items: a PR "on" a repo.
+2026-12-03	what I need to do?	what do I need to do?	In direct questions, put the auxiliary "do" before the subject
+2026-12-03	I want run in terminal	I want to run it in the terminal	After "want", use "to" + verb; "run" needs an object (it)
+2026-12-03	It is wrinting that	It says	Use "it says" to quote what a text or screen shows; spelling: writing.
+2026-12-03	but in CI is not possible, write?	but in CI that is not possible, right?	English needs a subject before "is" (that/it); the tag question is "right?", not "write?".
+2026-12-03	if scope is equal for everything, so only inform here	if the scope is the same for everything, then show it only here	"the same" (not "equal") for identical things; "if ..., then ..." (not "so"); "inform" needs an object, use "show".
+2026-12-03	the summary here, related all errors/warninigs	the summary here, covering all errors/warnings	"related" needs "to"; "covering" fits better; spelling: warnings.
+2026-12-03	show a, exmple fo output like in pull request	show an example of the output as it will look in the pull request	Use "an" before a vowel sound; "of the output"; spelling: example; "the pull request".
+2026-12-03	resolve everytgin in English	resolve everything in English	Spelling: everything.
+2026-12-03	implement in app	implement it in the app	A transitive verb needs its object (it), and a specific app takes "the".
+2026-12-03	do not show families that everyting pass	do not show families where everything passes	Third-person singular: "everything passes"; use "where" for the situation; spelling: everything.
+2026-12-03	nowadays, return	currently, it returns	"Nowadays" means in these times (vs the past); for software behavior use "currently". A verb needs a subject: "it returns".
+2026-12-03	I can not click	I cannot click	"cannot" is written as one word.
+2026-12-03	this col is taugh to read, be larger	this column is hard to read; make it wider	"tough" (not "taugh") or "hard"; ask for a change with "make it + adjective"; for width use "wider", not "larger".
+2026-12-03	Add each missing tag on yaml file	Add each missing tag in the model's YAML file	Use "in" for content inside a file (not "on"); name whose file it is and write YAML in capitals.
+2026-12-03	Teamplates	Templates	Spelling: "template" has no "a" after "Te".
+2026-12-03	iptions	options	Spelling: "options" starts with "o".
+2026-12-03	de shorteher in code comments	be shorter in code comments	Spelling: "be" (not "de"), "shorter" (comparative of short).
+2026-12-03	show me the files that you create	show me the files that you created	Use the past tense for an action already finished (create → created).
+2026-12-03	a critical evaluation if each rule	a critical evaluation of whether each rule	After a noun like "evaluation", use "of whether", not "if".
+2026-12-03	is in correct category	is in the correct category	Use "the" before a specific singular noun (the correct category).
+2026-12-03	rename any references about family to category	rename all references to family to category	Use "all" for every item, and "references to X" (not "about X").
+2026-12-03	a deep analysis if all files are corrects	a deep analysis of whether all files are correct	After a noun like "analysis", use "of whether"; adjectives have no plural (correct, not corrects).
+2026-12-03	aspectes	aspects	Spelling: aspect + s.
+2026-12-03	doctrings	docstrings	Spelling: doc + string + s.
+2026-12-03	coding implementations	code implementations	Use "code" as the modifier for what is implemented.
+2026-12-03	taht	that	Spelling.
+2026-12-03	the documents related the rules examples	the documents related to the rules examples	"related" takes "to" before its object.
+2026-12-03	everytgin	everything	Spelling.
+2026-12-03	all files from rules-docs/	all files in rules-docs/	Use "in" for files inside a folder.
+2026-12-03	validat	validate	Spelling: validate ends with -e.
+2026-12-03	rename col File to Path File	rename the column File to File Path	In English the modifier comes first: "file path" (a path of a file).
+2026-12-03	push everything in remote	push everything to the remote	You push something "to" a place; use "the remote".
+2026-12-04	look this case, is referencing the sql file but I think the correct is the yaml where exists the description	look at this case, it is referencing the SQL file but I think the correct one is the YAML where the description exists	look AT something; a clause needs a subject (it is); the correct ONE; the description exists (subject before verb)
+2026-12-04	which number should be this adr?	which number should this ADR be?	In a question, the subject comes before the main verb: should + subject + be.
+2026-12-04	analyze other PR also	also analyze the other PRs	Plural for more than one PR; "the" for specific ones; put "also" before the main verb.
+2026-12-04	I only want you remove claude in commits	I only want you to remove Claude from the commits	want someone TO do something; remove something FROM a place.
+2026-12-04	In my company is proibit use claude in PR	In my company, it is prohibited to use Claude in PRs	English needs a subject (it is prohibited); spelling: prohibited; "to use"; plural PRs.
+2026-12-04	add this as rule in AGENTS.md	add this as a rule in AGENTS.md	Use the article "a" before a singular countable noun (a rule).
+2026-12-04	why created X	why was X created	Questions in the passive need the auxiliary "was" before the subject.
+2026-12-04	prepre the PR	prepare the PR	Spelling: prepare = pre + pare.
+2026-12-04	remove claude things	remove the Claude things	Use "the" for specific things; capitalize proper nouns.
+2026-12-04	let do this task	Let's do this task	Let us = let's: suggestion with "let's" + base verb.
+2026-12-04	investiguate	investigate	Spelling: investigate.
+2026-12-04	everyting rules that is repeted	all the rules that are repeated	Use "all the" + plural noun (not "everything"); plural subject takes "are"; spelling: repeated.
+2026-12-04	create issue to implement	create an issue to implement	Use "a/an" before a singular countable noun (an issue).
+2026-12-04	implent	implement	Spelling: implement has an "m" before "-ent".
+2026-12-04	your next mission is improve this one	your next mission is to improve this one	After "is", use "to + verb" to describe a goal (the mission is to improve).
+2026-12-04	3 options of improvement of the ui and ux	3 options for improving the UI and UX	Use "options for + -ing" and avoid chaining "of ... of".
+2026-12-06	lest prepare	let's prepare	"Let's" (let us) needs the apostrophe; "lest" means "in case".
+2026-12-06	Notes rules session must to be rename	The Note rules section must be renamed	After a modal (must), use the bare verb, and passive needs the past participle; "session" ≠ "section".
+2026-12-06	Assitant must to go to inside the Answers	Assistant must go inside Answers	No "to" after must; "go inside" without "to"; spelling: Assistant.
+2026-12-06	must to have a field to add geneneric provider	there must be a field to add a generic provider	No "to" after must; singular countable noun needs "a"; spelling: generic.
+2026-12-06	options to rename the and change the icon	options to rename it and change its icon	Use an object pronoun (it) and a possessive (its) to refer back to the provider.
+2026-12-06	create a issue	create an issue	Use "an" before a vowel sound.
+2026-12-06	to make improvement	to make improvements	Use the plural for several unspecified improvements.
+2026-12-06	any template and recipe I want to edit on meeting memory	I want to be able to edit any template and recipe in Meeting Memory	Put the subject and verb first; use "in" for an app; capitalize product names.
+2026-12-06	granolla	Granola	Spelling of the product name.
+2026-12-06	I want a, option to delete a part of transcript	I want an option to delete part of the transcript	Use "an" before a vowel sound; "part of the transcript" (no "a", add "the").
+2026-12-06	like we can make in android app	like we can do in the Android app	Use "do" for actions in an app; "the" before a specific app; capitalize Android.
+2026-12-06	remvoe	remove	Spelling: "remove" (r-e-m-o-v-e).
+2026-12-06	why I can not regenrate	Why can't I regenerate	Questions invert subject and auxiliary: "Why can't I…"; spelling: regenerate
+2026-12-06	with other template	with another template	Use "another" before a singular countable noun
+2026-12-06	it ismissing	it is missing	Space between words: "is missing"
+2026-12-06	anlyze	analyze	Spelling: analyze (a-n-a-l-y-z-e).
+2026-12-06	issues oppened	open issues	Use the adjective "open" for current state; "opened" is the past action. Spelling: opened has one p.
+2026-12-06	after craete a sequence	after that, create a sequence	"After" needs an object (after that); spelling: create.
+2026-12-06	give me sequence for android issues	give me the sequence of Android issues	Use "the" before a specific noun; "the sequence of" for an ordered list of items.
+2026-12-06	that other pc will do	that the other PC will do	"Other" with a specific singular thing needs "the".
+2026-12-06	open in chat aside this	Open in chat, next to this one	Use "next to" for position; "aside" means to one side/apart
+2026-12-06	where is like the home with the meeting selected	It should open the Home chat with the meeting selected	Describe the behaviour with a subject and verb ("It should open…")
+2026-12-06	genral	General	Spelling: "General".
+2026-12-06	Create a new session / remove Startup session	Create a new section / remove the Startup section	A settings "section" is a part of a page; a "session" is a period of use.
+2026-12-06	imporve	improve	Spelling: improve
+2026-12-06	show me ate least 3 mock up first	Show me at least 3 mockups first	"at least"; plural noun after a number: mockups (one word)
+2026-12-06	in current meeting	in the current meeting	Use the article "the" before a specific noun.
+2026-12-06	everyting	everything	Spelling: every + thing.
+2026-12-06	if create follow-ups, take in sequence	if you create follow-ups, take them in sequence	English needs a subject (you) and an object pronoun (them).
+2026-12-06	only stops	only stop	Imperative uses the base verb, no -s.
+2026-12-06	when you resolve all issues non-android, non-window	when you have resolved all non-Android, non-Windows issues	Adjectives go before the noun; use present perfect for a completed condition; Windows is a proper name.
+2026-12-06	create a new issue bug	create a new bug issue	The modifier goes first: a bug issue (noun + noun, the head noun last).
+2026-12-06	never can be happens	it must never happen	Use modal + base verb (must happen), no "be" and no -s; "can never" means impossible, "must never" means forbidden.
+2026-12-06	root case	root cause	Spelling/word choice: cause (reason), not case.
+2026-12-06	do any tests to validate	run tests to validate that	We "run" tests; "any" is for questions/negatives.
+2026-12-07	everytinhg	everything	Spelling: every + thing.

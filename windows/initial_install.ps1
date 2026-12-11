@@ -1,39 +1,38 @@
-# -----------------------------------------
-#  Auto install Chocolatey + Apps (silent)
-# -----------------------------------------
+#Requires -RunAsAdministrator
+# ----------------------------------------------------------- #
+# Windows bootstrap: Chocolatey + winget apps, PowerShell prompt
+# Safe to run again: installed packages are skipped.
+#
+# Usage (from an Administrator PowerShell):
+#   powershell -ExecutionPolicy Bypass -File .\windows\initial_install.ps1
+# ----------------------------------------------------------- #
 
-# Set policy for current process
 Set-ExecutionPolicy Bypass -Scope Process -Force
-
-# Enable TLS 1.2
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072
 
-# Install Chocolatey if not installed
-if (-not (Get-Command choco -ErrorAction SilentlyContinue)) {
-    Write-Host "Installing Chocolatey..."
-    iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
-}
-
-# Optional: Refresh environment
-$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine")
-
-# Set log file
-$log = "$env:USERPROFILE\choco_install_log.txt"
+$log = "$env:USERPROFILE\initial_install_log.txt"
 Start-Transcript -Path $log -Force
 
-# Install packages
+function Update-Path {
+    $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
+}
+
+# ==========================
+# Chocolatey
+# ==========================
+if (-not (Get-Command choco -ErrorAction SilentlyContinue)) {
+    Write-Host "Installing Chocolatey..."
+    Invoke-Expression ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+    Update-Path
+}
+
 $packages = @(
     "python",
     "temurin8",
-    "jre8",
-    "jdk8",
     "maven",
     "7zip.install",
     "foxitreader",
-    "flashplayerplugin",
     "curl",
-    "intellijidea-community",
-    "pycharm-community",
     "vscode",
     "vscode-python",
     "googlechrome",
@@ -44,41 +43,56 @@ $packages = @(
     "vlc",
     "dotnetfx",
     "ccleaner",
-    "microsoft-teams.install",
-    "spotify",
     "microsoft-windows-terminal",
     "jq"
 )
 
-foreach ($pkg in $packages) {
-    Write-Host "Installing $pkg..."
-    choco install $pkg --force --yes --no-progress
-}
+# choco skips packages that are already installed (no --force)
+choco install $packages --yes --no-progress
+Update-Path
 
-Stop-Transcript
-
-Write-Host "All packages installed. Log saved at $log"
-
-# Install winget packages (Claude Code + Cursor)
+# ==========================
+# winget
+# ==========================
 $winget_packages = @(
     "Anthropic.ClaudeCode",
-    "Anysphere.Cursor"
+    "GitHub.cli",
+    "Microsoft.Teams",
+    "JanDeDobbeleer.OhMyPosh"
 )
 
 foreach ($pkg in $winget_packages) {
     Write-Host "Installing $pkg via winget..."
-    winget install --id $pkg --silent --accept-package-agreements --accept-source-agreements
+    winget install --id $pkg -e --silent --accept-package-agreements --accept-source-agreements
+}
+Update-Path
+
+# ==========================
+# PowerShell prompt: posh-git + Oh My Posh + PSReadLine
+# ==========================
+Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Scope CurrentUser -Force | Out-Null
+Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+Install-Module posh-git -Scope CurrentUser -Force
+Install-Module PSReadLine -Scope CurrentUser -Force -SkipPublisherCheck
+
+# Oh My Posh v3+ is a winget app, not the old 'oh-my-posh' module (Set-Theme no longer exists)
+if (Get-Module -ListAvailable oh-my-posh) {
+    Uninstall-Module oh-my-posh -AllVersions -Force
 }
 
-# powerline on powershell
-# Using PowerShell, install Posh-Git and Oh-My-Posh:
-Install-Module posh-git -Scope CurrentUser
-Install-Module oh-my-posh -Scope CurrentUser
+$profileLines = @(
+    'Import-Module posh-git',
+    'oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\paradox.omp.json" | Invoke-Expression'
+)
+if (-not (Test-Path $PROFILE.CurrentUserAllHosts)) {
+    New-Item -ItemType File -Force -Path $PROFILE.CurrentUserAllHosts | Out-Null
+}
+$current = Get-Content $PROFILE.CurrentUserAllHosts -ErrorAction SilentlyContinue
+foreach ($line in $profileLines) {
+    if ($current -notcontains $line) { Add-Content -Path $PROFILE.CurrentUserAllHosts -Value $line }
+}
 
-# install PSReadline
-Install-Module -Name PSReadLine -Scope CurrentUser -Force -SkipPublisherCheck
-
-# Theme
-Import-Module posh-git
-Import-Module oh-my-posh
-Set-Theme Paradox
+Stop-Transcript
+Write-Host ""
+Write-Host "Done. Log saved at $log"
+Write-Host "Next: open a new terminal, then run: gh auth login"

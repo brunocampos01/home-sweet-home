@@ -44,14 +44,14 @@ The script will install Homebrew automatically if it isn't present.
 |----------|-------|
 | Shell | Zsh, Oh My Zsh, Powerlevel10k, zsh-syntax-highlighting, zsh-autosuggestions |
 | Terminal | Hyper |
-| Editors & IDEs | VSCode, PyCharm CE, IntelliJ CE, Cursor |
+| Editors & IDEs | VSCode |
 | CLI tools | lsd, ccat, htop, ncdu, jq, tree, wget, vim |
 | Languages | Python 3 |
 | Containers | Docker Desktop |
 | Window management | yabai (tiling WM), skhd (hotkey daemon) |
 | Dev tools | DBeaver, Postman, Claude Code |
 | Fonts | MesloLGS NF (required for Powerlevel10k) |
-| Productivity | Spotify, VLC, Chrome |
+| Productivity | VLC, Chrome |
 
 ## Config Files Deployed
 
@@ -63,7 +63,6 @@ The script will install Homebrew automatically if it isn't present.
 | [config/skhd/skhdrc](config/skhd/skhdrc) | `~/.config/skhd/skhdrc` | skhd hotkey daemon |
 | [config/lsd/config.yaml](config/lsd/config.yaml) | `~/.config/lsd/config.yaml` | lsd (ls replacement) |
 | [config/htop/htoprc](config/htop/htoprc) | `~/.config/htop/htoprc` | htop configuration |
-| [config/jgit/config](config/jgit/config) | `~/.config/jgit/config` | JGit settings |
 | [config/terminal/my_theme.zsh-theme](config/terminal/my_theme.zsh-theme) | `~/.oh-my-zsh/custom/themes/` | Custom Zsh theme |
 | `linux/config/.gitconfig` | `~/.gitconfig` | Git user settings |
 | `linux/config/.vimrc` | `~/.vimrc` | Vim configuration |

@@ -22,6 +22,10 @@ copy_file() {
   local dst="$2"
   if [[ -f "$src" ]]; then
     mkdir -p "$(dirname "$dst")"
+    # keep a timestamped backup when the target exists and differs
+    if [[ -f "$dst" ]] && ! cmp -s "$src" "$dst"; then
+      cp "$dst" "$dst.bak.$(date +%Y%m%d%H%M%S)"
+    fi
     cp -fv "$src" "$dst"
   else
     echo "Warning: missing file '$src' (skipping)"
@@ -80,6 +84,7 @@ brew_apps=(
   # CLI tools
   git
   git-lfs
+  gh
   wget
   curl
   jq
@@ -93,18 +98,12 @@ brew_apps=(
   speedtest-cli
   lynis
   node
+  pipx
+  cmatrix
 
   # Window management (yabai is optional; keep commented if you don't want it)
   # koekeishiya/formulae/yabai
   koekeishiya/formulae/skhd
-
-  alt-tab
-  cmatrix
-  blackhole-2ch # virtual driver audio, useful to rec internal audio
-  keepingyouawake # prevent your Mac from entering sleep mode
-  stats # system monitor in your menu bar
-  slack
-
 )
 
 brew_cask_apps=(
@@ -116,8 +115,6 @@ brew_cask_apps=(
 
   # Editors & IDEs
   visual-studio-code
-  pycharm-ce
-  cursor
 
   # Dev tools
   postman
@@ -125,8 +122,12 @@ brew_cask_apps=(
   shottr # screenshot tool
 
   # Productivity
-  spotify
   vlc
+  slack
+  alt-tab
+  blackhole-2ch # virtual driver audio, useful to rec internal audio
+  keepingyouawake # prevent your Mac from entering sleep mode
+  stats # system monitor in your menu bar
 
   # Fonts (required for Powerlevel10k)
   font-meslo-lg-nerd-font
@@ -145,16 +146,19 @@ print_section "Checking prerequisites"
 if ! command -v brew &>/dev/null; then
   echo "Homebrew not found. Installing..."
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  # Add Homebrew to PATH for Apple Silicon
-  if [[ -f "/opt/homebrew/bin/brew" ]]; then
-    eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+# Apple Silicon: brew lives in /opt/homebrew, which is not on the default PATH.
+# Load it now and persist it for new terminals.
+if [[ -x "/opt/homebrew/bin/brew" ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+  if ! grep -qs 'brew shellenv' "$HOME/.zprofile"; then
+    echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> "$HOME/.zprofile"
   fi
 fi
 brew --version
 
 print_section "Tapping required repositories"
 brew tap koekeishiya/formulae >/dev/null 2>&1 || true
-brew tap homebrew/cask-fonts >/dev/null 2>&1 || true
 
 print_section "Updating Homebrew"
 brew update && brew upgrade
@@ -169,11 +173,13 @@ for app in "${brew_cask_apps[@]}"; do
   brew_install_cask "$app"
 done
 
-print_section "Installing Python packages"
-if command -v python3 &>/dev/null; then
-  python3 -m pip install -U setuptools wheel pip-tools || echo "Warning: pip install failed, continuing..."
+print_section "Installing Python tools (pipx)"
+# Homebrew's Python is "externally managed" (PEP 668): install CLI tools with pipx.
+if command -v pipx &>/dev/null; then
+  pipx ensurepath
+  pipx install pip-tools || pipx upgrade pip-tools || echo "Warning: pipx install failed, continuing..."
 else
-  echo "python3 not found — skipping Python packages."
+  echo "pipx not found — skipping Python tools."
 fi
 
 print_section "Installing Oh My Zsh"
@@ -215,13 +221,11 @@ fi
 mkdir -p "$HOME/.config/skhd"
 mkdir -p "$HOME/.config/lsd"
 mkdir -p "$HOME/.config/htop"
-mkdir -p "$HOME/.config/jgit"
 mkdir -p "$HOME/.jupyter"
 
 copy_file "$REPO_ROOT/mac/config/skhd/skhdrc"              "$HOME/.config/skhd/skhdrc"
 copy_file "$REPO_ROOT/mac/config/lsd/config.yaml"          "$HOME/.config/lsd/config.yaml"
 copy_file "$REPO_ROOT/mac/config/htop/htoprc"              "$HOME/.config/htop/htoprc"
-copy_file "$REPO_ROOT/mac/config/jgit/config"              "$HOME/.config/jgit/config"
 copy_file "$REPO_ROOT/linux/config/jupyter_notebook_config.py" "$HOME/.jupyter/jupyter_notebook_config.py"
 
 # Custom Zsh theme
@@ -256,11 +260,11 @@ else
   echo "VS Code CLI ('code') not found — skipping extension installs."
 fi
 
-print_section "Installing Claude Code (via npm)"
-if command -v npm &>/dev/null; then
-  npm install -g @anthropic-ai/claude-code || echo "Warning: npm install failed, continuing..."
+print_section "Installing Claude Code (native installer)"
+if command -v claude &>/dev/null; then
+  echo "Claude Code already installed, skipping."
 else
-  echo "npm not found — Node.js may not be installed correctly. Try: brew install node"
+  curl -fsSL https://claude.ai/install.sh | bash || echo "Warning: Claude Code install failed, continuing..."
 fi
 
 print_section "Generating SSH keys"

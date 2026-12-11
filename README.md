@@ -35,13 +35,12 @@ home-sweet-home/
 │       ├── skhd/                 # Hotkey daemon
 │       ├── lsd/                  # ls replacement
 │       ├── htop/
-│       ├── jgit/
 ├── old_scripts/                  # Deprecated scripts (kept for reference)
 ├── linux/
 │   ├── README.md
 │   ├── initial_install.sh        # Linux/Debian bootstrap
 │   ├── install_games_debian.sh   # Gaming setup for Debian
-│   ├── clone_all_repos_github.sh # Clone all GitHub repos
+│   ├── clone_all_repos_github.sh # Clone/update all GitHub repos (also used by mac/)
 │   └── config/                   # Dotfiles deployed to $HOME
 │       ├── .bashrc
 │       ├── .shell_aliases        # Shared aliases (bash + zsh)
@@ -68,8 +67,8 @@ home-sweet-home/
 ```bash
 # 1. Get the repo
 mkdir -p ~/projects && cd ~/projects
-wget https://github.com/brunocampos01/home-sweet-home/archive/refs/heads/master.zip
-unzip master.zip && cd home-sweet-home-master/
+wget https://github.com/brunocampos01/home-sweet-home/archive/refs/heads/main.zip
+unzip main.zip && cd home-sweet-home-main/
 
 # 2. Run the installer
 sudo chmod +x linux/initial_install.sh
@@ -81,8 +80,8 @@ sudo chmod +x linux/initial_install.sh
 ```powershell
 # 1. Get the repo
 mkdir projects; cd projects
-Invoke-WebRequest -Uri https://github.com/brunocampos01/home-sweet-home/archive/refs/heads/master.zip -OutFile master.zip
-Expand-Archive -Path master.zip -DestinationPath .; cd home-sweet-home-master
+Invoke-WebRequest -Uri https://github.com/brunocampos01/home-sweet-home/archive/refs/heads/main.zip -OutFile main.zip
+Expand-Archive -Path main.zip -DestinationPath .; cd home-sweet-home-main
 
 # 2. Run the installer
 powershell -ExecutionPolicy Bypass -File .\windows\initial_install.ps1
@@ -93,8 +92,8 @@ powershell -ExecutionPolicy Bypass -File .\windows\initial_install.ps1
 ```bash
 # 1. Get the repo
 mkdir -p ~/projects && cd ~/projects
-wget https://github.com/brunocampos01/home-sweet-home/archive/refs/heads/master.zip
-unzip master.zip && cd home-sweet-home-master/
+wget https://github.com/brunocampos01/home-sweet-home/archive/refs/heads/main.zip
+unzip main.zip && cd home-sweet-home-main/
 
 # 2. Run the installer
 chmod +x mac/initial_install.sh
@@ -131,9 +130,15 @@ powershell -ExecutionPolicy Bypass -File .\windows\setup_obsidian.ps1
 # Set hostname
 hostnamectl set-hostname <computer_name>
 
-# Clone all GitHub repos
-sudo chmod +x linux/clone_all_repos_github.sh
-./linux/clone_all_repos_github.sh
+# Clone (or update) every GitHub repo you own into ~/projects
+# and register them in Orca. Needs the GitHub CLI: run `gh auth login` first.
+./linux/clone_all_repos_github.sh   # Linux
+./mac/clone_all_repos_github.sh     # macOS
+```
+
+```powershell
+# Windows
+powershell -ExecutionPolicy Bypass -File .\windows\clone_all_repos_github.ps1
 ```
 
 ---
@@ -143,7 +148,7 @@ sudo chmod +x linux/clone_all_repos_github.sh
 | Platform | Script | Details |
 |----------|--------|---------|
 | Linux/Debian | [linux/initial_install.sh](linux/initial_install.sh) | apt, snap, flatpak, Docker, VSCode, data stack |
-| Windows | [windows/initial_install.ps1](windows/initial_install.ps1) | Chocolatey packages + winget (Claude Code, Cursor) |
+| Windows | [windows/initial_install.ps1](windows/initial_install.ps1) | Chocolatey packages + winget (Claude Code, GitHub CLI, Teams, Oh My Posh); run as Administrator |
 | macOS | [mac/initial_install.sh](mac/initial_install.sh) | Homebrew: shell, IDEs, Docker, yabai, skhd, data stack |
 | Obsidian (macOS) | [mac/setup_obsidian.sh](mac/setup_obsidian.sh) | Vault clone, Obsidian, community plugins + theme, vault registration |
 | Obsidian (Windows) | [windows/setup_obsidian.ps1](windows/setup_obsidian.ps1) | Same as macOS, via winget (fallback: official installer) |

@@ -38,5 +38,5 @@ alias mkvenv='python3 -m venv venv'
 # System inspection
 alias ports='lsof -i -P -n | grep LISTEN'
 
-# File opener
-alias file='xdg-open'
+# File opener (macOS already has "open")
+[[ "$OSTYPE" == linux* ]] && alias open='xdg-open'

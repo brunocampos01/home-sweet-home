@@ -42,8 +42,7 @@ setopt EXTENDED_HISTORY # Add Timestamp
 export HISTSIZE=-1
 export SAVEHIST=-1
 export HISTFILE=~/.zsh_eternal_history
-export HISTTIMEFORMAT="%Y-%m-%d %H:%M:%S "
-export HIST_IGNORE="git*:history:ll*:ls:ps"
+HISTORY_IGNORE="(git*|history|ll*|ls|ps)"  # zsh pattern (HIST_IGNORE is bash-only)
 
 #---------------------------------------------------------------
 # Autocompletetion

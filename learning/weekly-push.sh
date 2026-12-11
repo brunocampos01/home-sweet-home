@@ -14,6 +14,13 @@ echo "=== $(date '+%Y-%m-%d %H:%M:%S') ==="
 
 cd "$REPO" || { echo "ERROR: repo not found"; exit 1; }
 
+# Only commit on main: on a feature branch the learning commit would land in the wrong place
+branch="$(git rev-parse --abbrev-ref HEAD)"
+if [[ "$branch" != "main" ]]; then
+  echo "Skipping: repo is on branch '$branch', not 'main'."
+  exit 0
+fi
+
 git add learning
 if git diff --cached --quiet; then
   echo "No changes in learning/. Nothing to commit."
@@ -21,6 +28,6 @@ else
   git commit -m "chore(learning): weekly english-errors update" || { echo "ERROR: commit failed"; exit 1; }
 fi
 
-git pull --rebase --autostash origin master || { echo "ERROR: rebase failed"; exit 1; }
-git push origin HEAD || { echo "ERROR: push failed"; exit 1; }
+git pull --rebase --autostash origin main || { echo "ERROR: rebase failed"; exit 1; }
+git push origin main || { echo "ERROR: push failed"; exit 1; }
 echo "OK"

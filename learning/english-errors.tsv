@@ -356,3 +356,18 @@
 2026-12-06	root case	root cause	Spelling/word choice: cause (reason), not case.
 2026-12-06	do any tests to validate	run tests to validate that	We "run" tests; "any" is for questions/negatives.
 2026-12-07	everytinhg	everything	Spelling: every + thing.
+2026-12-11	rename master to main branch	rename the master branch to main	Use "the" and put "branch" after the name: "the master branch".
+2026-12-11	as principal	as the default branch	In Git, the main branch is called the "default branch", not "principal".
+2026-12-11	remove spotify in all scripts	remove Spotify from all scripts	Use "remove X from Y", not "remove X in Y".
+2026-12-11	try to improve anything	try to improve everything you can	Use "everything" (or "whatever you can") for an open request; "anything" fits questions and negatives.
+2026-12-11	CLAUDE.md only point to AGENTS.md	CLAUDE.md should only point to AGENTS.md	A third-person singular subject needs a verb form like 'points' or a modal ('should point').
+2026-12-11	if files not exists, create first	if the files don't exist, create them first	Negate with 'don't/doesn't' + base verb; plural 'files' takes 'exist'; 'create' needs an object ('them').
+2026-12-11	must have the main branch as principal	must have main as the default branch	In Git/GitHub the primary branch is called the 'default branch', not 'principal'.
+2026-12-11	than do a commit and push	then make a commit and push	'Than' is for comparisons; 'then' means 'next'. We 'make' a commit, not 'do' one.
+2026-12-11	claude or any AI llm never can be say write your name in commits	Claude and any AI LLM must never write its name in commits	Place "never" after the modal verb (must never); do not combine modal + be + say; use "its" for a non-person.
+2026-12-11	can not show this in public repos	it must not appear in public repos	Use "appear" for something becoming visible; "show" needs an object; "cannot" is one word.
+2026-12-11	I accepted all yr suggestions	I accept all your suggestions	Write "your" in full; "yr" is texting shorthand.
+2026-12-11	the other questions I accept everything	For the other questions, I accept everything	Introduce the topic with a preposition: "For X, I ..." (not "X I ...").
+2026-12-11	yes for all	yes to all	Say "yes to" something (agree to), not "yes for".
+2026-12-11	yes for all	yes to all	Say "yes to" something (agree to), not "yes for".
+2026-12-11	you will do all of this things	you will do all of these things	Use "these" (plural) before a plural noun; "this" is singular.

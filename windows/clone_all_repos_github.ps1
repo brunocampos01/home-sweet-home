@@ -1,113 +1,122 @@
-# ==========================
-# Configuration
-# ==========================
-$USERNAME = "brunocampos01"
-$TOKEN = $env:GITHUB_TOKEN
-$DEST_DIR = "C:\Users\$env:USERNAME\projects"
+# ----------------------------------------------------------- #
+# Clone (or update) every GitHub repo you own, public and private,
+# into %USERPROFILE%\projects, then register them in Orca.
+# Needs: git, gh (logged in: gh auth login).
+#
+# Usage:
+#   powershell -ExecutionPolicy Bypass -File .\windows\clone_all_repos_github.ps1
+# ----------------------------------------------------------- #
+
+param(
+    [string]$GitHubOwner = "brunocampos01",
+    [string]$DestDir = "$env:USERPROFILE\projects"
+)
 
 # ==========================
-# Prepare folder
+# Prerequisites
 # ==========================
-if (!(Test-Path $DEST_DIR)) {
-    New-Item -ItemType Directory -Path $DEST_DIR | Out-Null
+if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
+    Write-Error "GitHub CLI 'gh' not found. Install it (winget install GitHub.cli), then run: gh auth login"
+    exit 1
+}
+gh auth status *> $null
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "gh is not logged in. Run: gh auth login"
+    exit 1
 }
 
-Set-Location $DEST_DIR
+New-Item -ItemType Directory -Force -Path $DestDir | Out-Null
+Set-Location $DestDir
 
 # ==========================
-# Function: Clone or Update
+# Clone or update
 # ==========================
-function Sync-Repositories($repos) {
+# gh handles paging and private repos; only repos owned by $GitHubOwner
+$repos = gh repo list $GitHubOwner --limit 1000 --json name,sshUrl | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or -not $repos) {
+    Write-Error "gh repo list failed"
+    exit 1
+}
+Write-Host "Found $($repos.Count) repos owned by $GitHubOwner"
+Write-Host ""
 
-    foreach ($repo in $repos) {
+$failed = @()
+foreach ($repo in $repos) {
+    $repoPath = Join-Path $DestDir $repo.name
 
-        $repoName = $repo.name
-        $cloneUrl = $repo.ssh_url   # use clone_url for HTTPS
-        $repoPath = Join-Path $DEST_DIR $repoName
-
-        if (Test-Path $repoPath) {
-
-            Write-Host "Updating: $repoName"
-
-            Set-Location $repoPath
-
-            if (Test-Path ".git") {
-                git pull
-            }
-            else {
-                Write-Host "Folder exists but not a git repo. Skipping..."
-            }
-
-            Set-Location $DEST_DIR
+    if (Test-Path (Join-Path $repoPath ".git")) {
+        git -C $repoPath rev-parse --verify -q HEAD *> $null
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "Skipping: $($repo.name) (empty repo, no commits yet)"
         }
         else {
+            Write-Host "Updating: $($repo.name)"
+            git -C $repoPath pull --ff-only
+            if ($LASTEXITCODE -ne 0) { $failed += $repo.name }
+        }
+    }
+    elseif (Test-Path $repoPath) {
+        Write-Host "Skipping: $($repo.name) (folder exists but is not a git repo)"
+        $failed += $repo.name
+    }
+    else {
+        Write-Host "Cloning: $($repo.name)"
+        # core.longpaths: allow paths over 260 characters on Windows
+        git clone -c core.longpaths=true $repo.sshUrl $repoPath
+        if ($LASTEXITCODE -ne 0) { $failed += $repo.name }
+    }
 
-            Write-Host "Cloning: $repoName"
-            git clone $cloneUrl
+    Write-Host "-----------------------------"
+}
+
+# ==========================
+# Register in Orca
+# ==========================
+Write-Host ""
+Write-Host "===== Registering projects in Orca ====="
+
+$orca = Get-Command orca -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -First 1
+if (-not $orca) {
+    $fallback = Join-Path $env:LOCALAPPDATA "Programs\orca\resources\bin\orca.cmd"
+    if (Test-Path $fallback) { $orca = $fallback }
+}
+
+if (-not $orca) {
+    Write-Host "Orca CLI not found. Skipping."
+}
+else {
+    function Format-RepoPath($p) { $p.Replace('\', '/').TrimEnd('/').ToLower() }
+
+    $registered = @{}
+    $listJson = & $orca repo list --json 2>$null | Out-String
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "Orca is not running (start it with 'orca open'). Skipping."
+    }
+    else {
+        foreach ($r in ($listJson | ConvertFrom-Json).result.repos) {
+            $registered[(Format-RepoPath $r.path)] = $true
         }
 
-        Write-Host "-----------------------------"
+        # -PathType Container skips git worktrees, where .git is a file
+        Get-ChildItem -Path $DestDir -Directory |
+            Where-Object { Test-Path (Join-Path $_.FullName ".git") -PathType Container } |
+            ForEach-Object {
+                if ($registered.ContainsKey((Format-RepoPath $_.FullName))) {
+                    Write-Host "Already in Orca: $($_.Name)"
+                }
+                else {
+                    Write-Host "Adding to Orca: $($_.Name)"
+                    & $orca repo add --path $_.FullName --kind git | Out-Null
+                    if ($LASTEXITCODE -ne 0) { Write-Host "  Failed to add $($_.Name)" }
+                }
+            }
     }
 }
 
-# ==========================
-# PART 1 — PUBLIC REPOS
-# ==========================
 Write-Host ""
-Write-Host "===== Downloading PUBLIC repositories ====="
-
-$page = 1
-$publicRepos = @()
-
-while ($true) {
-
-    $url = "https://api.github.com/user/repos?visibility=public&per_page=100&page=$page"
-
-    $response = Invoke-RestMethod `
-        -Uri $url `
-        -Headers @{
-        Authorization = "token $TOKEN"
-        Accept        = "application/vnd.github+json"
-    }
-
-    if ($response.Count -eq 0) { break }
-
-    $publicRepos += $response
-    $page++
+if ($failed.Count -gt 0) {
+    Write-Host "Done, with problems in: $($failed -join ', ')"
+    Write-Host "Check them by hand (local changes, diverged branches, or file names Windows cannot create)."
+    exit 1
 }
-
-Write-Host "Found $($publicRepos.Count) public repos"
-Sync-Repositories $publicRepos
-
-
-# ==========================
-# PART 2 — PRIVATE REPOS
-# ==========================
-Write-Host ""
-Write-Host "===== Downloading PRIVATE repositories ====="
-
-$page = 1
-$privateRepos = @()
-
-while ($true) {
-
-    $url = "https://api.github.com/user/repos?visibility=private&per_page=100&page=$page"
-
-    $response = Invoke-RestMethod `
-        -Uri $url `
-        -Headers @{
-        Authorization = "token $TOKEN"
-        Accept        = "application/vnd.github+json"
-    }
-
-    if ($response.Count -eq 0) { break }
-
-    $privateRepos += $response
-    $page++
-}
-
-Write-Host "Found $($privateRepos.Count) private repos"
-Sync-Repositories $privateRepos
-
-Write-Host ""
-Write-Host "Done ✅"
+Write-Host "Done."

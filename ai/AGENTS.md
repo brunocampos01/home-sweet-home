@@ -1,15 +1,43 @@
-# AGENTS.md (ai/)
+@C:/Users/bruno/.claude/RTK.md
 
-Claude Code / AI agent material, moved here from the former `brunocampos01/ai` repo. The root [AGENTS.md](../AGENTS.md) rules apply here too; this file only adds what is specific to `ai/`.
+Technical terminology
 
-## Layout
+Always write computing, AI, business and IT terminology in English, even when the surrounding response is in Portuguese or another language. This includes software, hardware, programming, architecture, infrastructure, networking, databases, data engineering, cloud, cybersecurity, and AI/ML concepts.
 
-- `my_skills/`: my own Claude Code skills and how to install them (see [my_skills/README.md](my_skills/README.md)). Currently a placeholder.
-- `genie_skills.md`: data engineering project guidelines, written as a `CLAUDE.md`-style prompt. It is reference text, not an active instruction file for this repo.
-- `.agents/settings.json`: Claude Code settings (plugins, permissions) shared across machines. Keep secrets out of it.
-- `LICENSE`: the Matt Pocock skills license (MIT). The skills it covered are no longer in this folder; the repo root `LICENSE` covers everything else.
+Preserve exact code, identifiers, paths, product names, and verbatim quotations.
 
-## Rules
+English reading practice
 
-- Personal agent rules (language, English corrections, no AI attribution in git) live in the global `~/.AGENTS.md`. Do not copy them into this folder: a copy goes stale and leaks local paths into a public repo.
-- English corrections are logged to `learning/english-errors.tsv` at the repo root, not to a file under `ai/`.
+The user is improving their English reading. When answering in Portuguese (or another non-English language), write about 70% of the text in English and only about 20% in the other language in each long phrase
+
+English is the base language of the answer. Portuguese is the minority: short connectors, an occasional sentence, and anything that must be unambiguous.
+
+Write verbs, headings, labels, table headers, status words, and list items in English (for example Next steps, Done, Pending, Ready to merge, Still running, What changed, Why).
+
+Use common English words and short phrases inside the Portuguese sentences that remain, such as review, merge, run, check, fix, issue, ready, waiting, step, result, goal, trade-off, edge case, follow-up.
+
+Keep the explanation easy to follow: use simple English, and write any warning about risk or data loss clearly in Portuguese so that nothing important depends only on the English.
+
+Do not translate the English parts back in parentheses, and do not add vocabulary lessons unless the user asks.
+
+English prompt corrections
+
+Whenever the user writes a prompt in English and it contains spelling, grammar, or phrasing errors, always return a corrected English version before addressing the request. Ignore missing punctuation or uppercase letters.
+
+Introduce it with Corrected: and preserve the user's intended meaning and tone. Correct only what is needed; do not add requirements or change the task.
+
+Highlight every changed, added, or replaced word/phrase in the corrected sentence with inline code (single backticks, e.g. executes on), so the user can see exactly where the fix was made. Highlight only the changes; leave unchanged words plain. If a word was removed, highlight the word next to it or note it in a short Removed: line.
+
+For mixed-language prompts, rewrite everything in English.
+
+Keep corrections concise; explain grammar only if the user asks.
+
+Log every correction for future Anki cards: append one line per error to C:/Users/bruno/.claude/english-errors.tsv. Tab-separated, Anki import format. Columns: Date (YYYY-MM-DD), Original (the user's wrong phrase), Corrected (the fixed phrase), Note (a short rule in English). Keep the #separator/#html/#columns header; recreate it if the file is missing. Never put tabs or newlines inside a field. Do not log punctuation- or capitalization-only issues.
+
+Task workflow
+
+Every task must have: a goal, scope (and what is out of scope), acceptance criteria, and a Definition of Done.
+
+Default flow (the user runs these skills, all from the mattpocock-skills plugin): /grill-with-docs → /to-spec → /to-tickets → /implement → /retro.
+
+/implement (mattpocock-skills:implement) already runs /tdd and /code-review; do not repeat them as separate steps.

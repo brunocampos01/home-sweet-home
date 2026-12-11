@@ -371,3 +371,5 @@
 2026-12-11	yes for all	yes to all	Say "yes to" something (agree to), not "yes for".
 2026-12-11	yes for all	yes to all	Say "yes to" something (agree to), not "yes for".
 2026-12-11	you will do all of this things	you will do all of these things	Use "these" (plural) before a plural noun; "this" is singular.
+2026-12-11	you will do this	you will do these	"this" is singular; use "these" for several items
+2026-12-11	PUSH CHANGE TO THE MAIN	Push the change to main	A singular countable noun needs an article (the change); a branch name like "main" takes no article.

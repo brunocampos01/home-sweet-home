@@ -1,0 +1,120 @@
+{
+  "labels": [
+    "jobs", "jobs/interview", "jobs/onu", "jobs/flutter-nsx", "jobs/empresa",
+    "travel", "exterior", "certifications", "imóveis", "fúria e tradição", "financial/bancos"
+  ],
+  "renames": {"Consular": "exterior", "Flutter-NSX": "jobs/flutter-nsx", "imoveis": "imóveis", "Financial/banco": "financial/bancos"},
+  "ufsc": "{from:ufsc.br to:ufsc.br cc:ufsc.br \"ufsc.br\" \"UFSC\" \"Universidade Federal de Santa Catarina\"}",
+  "papyrus_senders": [
+    "noreply@udacity.com", "informativo@mec.gov.br", "contato@pmgacademy.com",
+    "courses@edx.org", "support@udacity-br.zendesk.com",
+    "noreply@myenglishonline.com.br", "ulisses@teclasap.com.br", "help@cambly.com",
+    "brasil@udacity.com", "digest-noreply@quora.com", "@email.udemy.com",
+    "bytebytego.substack.com"
+  ],
+  "trash": [
+    {"name": "GitHub", "domains": ["github.com"], "read": true},
+    {"name": "PyPI", "domains": ["pypi.org"], "read": true},
+    {"name": "Airbnb", "domains": ["airbnb.com"], "read": false}
+  ],
+  "rules": [
+    {
+      "name": "Banco Inter",
+      "labels": ["financial/bancos"],
+      "queries": ["{from:inter.co from:bancointer.com.br}"]
+    },
+    {
+      "name": "fúria e tradição",
+      "sender": "furiaetradicao@substack.com",
+      "labels": ["fúria e tradição"], "read": true, "archive": true
+    },
+    {
+      "name": "Interview",
+      "labels": ["jobs", "jobs/interview"], "updates": true, "conversation": true,
+      "include_trashed": true,
+      "queries": [
+        "{subject:\"Building a Reliable Remote Development Partnership\" subject:\"Remote Data Testing Engineer opportunity\" subject:\"DataArt is interested in your professional experience\" (from:trafilea.com subject:\"interested in a new opportunity\")}",
+        "{\"invite you to an interview\" \"interview invitation\" \"schedule your interview\" \"entretien technique\" \"convite para entrevista\" \"agendar sua entrevista\" \"invitación a una entrevista\" \"agendar tu entrevista\" \"technical assessment for\" \"coding assessment for\" \"screening call with\" \"etapa do processo seletivo\" \"siguiente etapa del proceso de selección\"}",
+        "{\"your professional experience\" \"seu currículo\" \"tu currículum\" \"your CV\" \"your resume\" \"your availability\" \"sua disponibilidade\" \"tu disponibilidad\"} {\"job opportunity\" \"recruiter\" \"processo seletivo\" \"oportunidade profissional\" \"oferta laboral\" \"proceso de selección\"}",
+        "{\"freelance collaboration\" \"development partnership\" \"proposta de parceria profissional\" \"propuesta de colaboración profesional\"} {\"your experience\" \"schedule a call\" \"sua experiência\" \"marcar uma conversa\" \"tu experiencia\" \"agendar una llamada\"}"
+      ],
+      "ambiguous": "{\"professional experience\" \"development partnership\" \"screening call\" \"coding challenge\" \"teste técnico\" \"prueba técnica\"}"
+    },
+    {
+      "name": "ONU",
+      "labels": ["jobs", "jobs/onu"], "updates": true,
+      "queries": [
+        "{from:impactpool.org from:unjobs.org from:unjobnet.org} {vacancy vacancies career application interview \"job alert\" \"job opening\" candidatura vacante seleção}",
+        "{from:un.org from:undp.org from:unops.org from:unicc.org from:unicef.org from:unhcr.org from:unocha.org from:wfp.org from:who.int from:fao.org from:unesco.org from:unfpa.org from:unwomen.org from:iom.int from:ilo.org from:unv.org from:unep.org} {\"job opening\" \"job application\" vacancy vacancies recruitment interview assessment candidatura vacante recrutamento selección}",
+        "{\"United Nations\" UNDP PNUD UNOPS UNICC UNICEF UNHCR OCHA WFP FAO UNESCO UNFPA \"UN Women\" \"World Health Organization\" IOM ILO UNV UNEP} {from:successfactors.com from:workday.com from:myworkday.com from:oraclecloud.com from:smartrecruiters.com} {\"your application\" \"job opening\" shortlist interview assessment vacancy candidatura vacante}"
+      ]
+    },
+    {
+      "name": "Flutter-NSX",
+      "labels": ["jobs", "jobs/flutter-nsx"], "updates": true,
+      "queries": [
+        "{from:flutter.com from:flutterentertainment.com from:nsx.bet from:nsx.com.br from:nsxbet.com} -{subject:promoção subject:apostas subject:odds}",
+        "{\"Flutter Entertainment\" \"Flutter Brazil\" \"Flutter Brasil\" NSXBet Betnacional \"Grupo NSX\"} {from:docusign.net from:docusign.com onboarding \"contrato de prestação\" \"employment agreement\" \"equipment provisioning\" \"access request\" \"rescisão contratual\" \"payment advice\" \"documentação admissional\"}"
+      ]
+    },
+    {
+      "name": "empresa",
+      "labels": ["jobs", "jobs/empresa"], "updates": true,
+      "queries": [
+        "{from:quia.com.br \"Quia Contabilidade\"}",
+        "{from:nibo.com.br from:contaazul.com from:contabilizei.com.br from:jucesc.sc.gov.br} {\"Bruno Campos LTDA\" \"Simples Nacional\" \"pró-labore\" NFS-e \"certificado digital\" \"honorários contábeis\" \"guia DAS\"}",
+        "\"Bruno Campos LTDA\" {\"nota fiscal\" NFS-e \"Simples Nacional\" \"guia DAS\" \"pró-labore\" JUCESC \"certificado digital\" \"conta PJ\" \"conta jurídica\" \"contrato de prestação\" \"extrato bancário\" \"demonstração financeira\" boleto contabilidade}"
+      ]
+    },
+    {
+      "name": "jobs",
+      "labels": ["jobs"], "updates": true,
+      "queries": [
+        "{from:linkedin.com from:indeed.com from:glassdoor.com from:gupy.io from:lever.co from:greenhouse.io from:workablemail.com from:smartrecruiters.com from:wellfound.com from:remoteok.com from:flexjobs.com} {\"job alert\" \"new jobs\" \"your application\" \"applied for\" \"alerta de vagas\" \"novas vagas\" \"processo seletivo\" candidatura \"alerta de empleo\" \"ofertas de empleo\" \"tu postulación\"}",
+        "{\"thank you for applying\" \"we received your application\" \"your application for the position\" \"job application status\" \"recebemos sua candidatura\" \"obrigado por se candidatar\" \"recebemos sua inscrição para a vaga\" \"recibimos tu postulación\" \"hemos recibido tu candidatura\"}",
+        "{\"job opportunity\" \"remote role\" \"contract opportunity\" \"freelance opportunity\" \"vaga remota\" \"oportunidade de emprego\" \"estamos contratando\" \"oferta laboral\" \"oportunidad de empleo\" \"vacante remota\"} {\"apply now\" \"send your CV\" \"job description\" \"your experience\" candidatura currículo contratação \"envía tu CV\" postular \"descripción del puesto\"}"
+      ]
+    },
+    {
+      "name": "certifications",
+      "labels": ["certifications"],
+      "queries": [
+        "{\"you’re now certified\" \"you're now certified\" \"congratulations on passing your AWS certification exam\" \"your credential is here\" \"credential is here\" \"here is your credential for\" \"view your new badge\" \"issued you a new badge\" \"you have earned a new certification\" \"certification awarded\" \"completion of astronomer certification\" \"you passed the certification exam\"}",
+        "{from:databricks.com from:peoplecert.org from:aws.amazon.com from:microsoft.com from:google.com from:astronomer.io from:confluent.io from:certiprof.com from:oracle.com from:getdbt.com from:dbtlabs.com from:credly.com from:accredible.com from:pearson.com from:pearsonvue.com from:kryterion.com from:kryteriononline.com from:webassessor.com from:certmetrics.com} {\"exam results\" \"test completed\" \"score report\" \"certification exam\" \"resultado do exame\" \"resultados del examen\"} {\"you passed\" \"you did not pass\" \"exam score\" \"final score\" \"you have earned\" \"your score\" \"resultado final\" \"pontuação final\" \"puntuación final\"}",
+        "from:certs.databricks.com subject:\"Test Completed\" {\"result pass\" \"result fail\" \"overall score\"}",
+        "from:accredible.com {\"your badge is available here\" \"share or download your badge\" \"view my badge\"} {\"details of your achievement\" \"has created a digital badge\" \"here is your\"}"
+      ],
+      "exclude": "{subject:\"scheduled test email reminder\" subject:\"exam scheduling\" subject:\"exam appointment\" subject:\"rescheduling confirmation\" subject:\"cancellation confirmation\" subject:\"payment confirmation\" subject:\"purchase confirmation\" subject:\"voucher\" subject:\"exam preparation\" subject:\"renewal\" subject:\"expiration\" subject:\"expires\" subject:\"registration\" subject:\"verify your account\" subject:\"support request\"}",
+      "ambiguous": "{subject:\"Test Completed\" subject:\"Exam Results\" subject:\"Score Report\" subject:\"Certification Results\"}"
+    },
+    {
+      "name": "exterior",
+      "labels": ["exterior"], "updates": true,
+      "queries": [
+        "{from:itamaraty.gov.br from:mre.gov.br from:cancilleria.gov.co from:esteri.it from:maec.es from:mofa.go.kr} {consular consulado embassy embaixada embajada visa visto apostila apostilla imigração inmigración legalization appointment agendamento cita}",
+        "{\"visa application\" \"digital nomad visa\" \"residence permit\" \"solicitação de visto\" \"visto de nômade digital\" \"autorização de residência\" \"solicitud de visado\" \"visa de nómada digital\" \"permiso de residencia\" \"cita consular\" \"agendamento consular\" \"consular appointment\" \"apostila de haia\" \"apostilla de la haya\" \"apostille certificate\"}",
+        "{\"travel insurance\" \"international health insurance\" \"medical insurance\" \"expat insurance\" \"seguro viagem\" \"seguro de viagem\" \"seguro médico internacional\" \"seguro saúde internacional\" \"seguro de viaje\"} {\"policy number\" quote quotation coverage apólice cotação cobertura póliza cotización from:genki.world from:safetywing.com from:worldnomads.com from:assistcard.com from:segurospromo.com.br from:bupaglobal.com from:april-international.com from:imglobal.com from:vumigroup.com from:bmicos.com}"
+      ]
+    },
+    {
+      "name": "travel",
+      "labels": ["travel"], "updates": true,
+      "queries": [
+        "{from:booking.com from:expedia.com from:hotels.com from:hostelworld.com from:agoda.com from:trip.com from:despegar.com from:decolar.com from:latam.com from:latamairlines.com from:avianca.com from:copaair.com from:voegol.com.br from:voeazul.com.br from:iberia.com from:maxmilhas.com.br} {reservation booking itinerary check-in cancellation refund receipt reserva itinerário itinerario cancelamento cancelación reembolso passagem bilhete}",
+        "{\"boarding pass\" \"cartão de embarque\" \"tarjeta de embarque\" \"flight itinerary\" \"flight ticket\" \"bilhete aéreo\" \"boleto aéreo\" \"hotel booking confirmation\" \"confirmação de reserva de hotel\" \"confirmación de reserva de hotel\" \"your flight has been cancelled\" \"seu voo foi cancelado\" \"tu vuelo ha sido cancelado\"}",
+        "from:uber.com {\"your trip with Uber\" \"your Uber trip\" \"sua viagem com a Uber\" \"tu viaje con Uber\" \"recibo da sua viagem\" \"recibo de tu viaje\"} -{subject:Eats subject:pedido subject:delivery}"
+      ],
+      "exclude": "{\"travel insurance\" \"health insurance\" \"medical insurance\" \"seguro viagem\" \"seguro de viagem\" \"seguro de viaje\" \"seguro médico\"}"
+    },
+    {
+      "name": "imóveis",
+      "labels": ["imóveis"], "updates": true,
+      "queries": [
+        "{\"Residencial Flores do Mediterrâneo\" \"Residencial Flores do Mediterraneo\" \"8787710770913\"}",
+        "{from:grupodsc.com.br from:condominizar.com from:alude.com.br from:almahcondos.com.br from:globoleiloes.com.br from:risaojose.com.br from:caixa.gov.br Duplique Celesc} {Serraria \"Flores do Mediterrâneo\" \"Flores do Mediterraneo\" \"protocolo 345454\"}",
+        "{\"lote 225\" \"protocolo 345454\"} {Serraria \"Flores do Mediterrâneo\" \"Flores do Mediterraneo\" \"Registro de Imóveis de São José\"}"
+      ],
+      "ambiguous": "{from:grupodsc.com.br from:condominizar.com from:alude.com.br from:almahcondos.com.br from:globoleiloes.com.br from:risaojose.com.br} {condomínio locação IPTU leilão manutenção vistoria repasse assembleia boleto matrícula}"
+    }
+  ]
+}

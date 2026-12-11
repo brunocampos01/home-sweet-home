@@ -62,6 +62,41 @@ home-sweet-home/
 
 ## Quick Start
 
+### Gmail filters
+
+The personal Gmail rules live in [gmail/rules.json](gmail/rules.json). The
+Python 3.10+ manager backs up the current Gmail settings, counts historical
+matches, and installs permanent filters through the Gmail API. Existing
+messages are processed only when applying the plan. Gmail handles future
+messages on its servers.
+
+Use readable lowercase Gmail label names with spaces and accents, such as
+`jobs/avenue code` and `financial/leilões`.
+Use `/` to separate a parent label from its sublabel.
+
+For a Google OAuth Desktop client with the Gmail API enabled, keep the client
+JSON outside this repository and run:
+
+```text
+python -B gmail/manage.py --account YOUR_EMAIL --client PATH_TO_CLIENT_JSON run
+```
+
+The `plan` command exits after the dry run. Use `apply PATH_TO_PLAN` to apply
+that plan in a new OAuth session. The `--playground` option accepts an access
+token from Google's OAuth 2.0 Playground through a temporary loopback form.
+Authorize `gmail.settings.basic` and `gmail.modify`. OAuth credentials stay in
+memory. Backups, plans, and reports are written under
+`%LOCALAPPDATA%/home-sweet-home/gmail` on Windows and
+`$XDG_STATE_HOME/home-sweet-home/gmail` on Linux and macOS, with `~/.local/state`
+as the fallback.
+
+The rules use Gmail search expressions. Historical interview replies can be
+found through their conversation. Future replies need to match a filter on
+their own. Generic certification results, personal recruiting messages with no
+matching signals, and property correspondence with no matching identifiers
+can need individual review. Papyrus has sender-specific filters with UFSC
+exclusions. Plastics uses the existing label for the historical cleanup.
+
 ### Linux / Debian
 
 ```bash

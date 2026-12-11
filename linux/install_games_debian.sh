@@ -1,41 +1,47 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# ----------------------------------- #
+# Gaming setup (Ubuntu/Debian): Steam, Lutris, Bottles, Wine
+# Safe to run again.
+# ----------------------------------- #
 
-# https://flatpak.org/setup/Ubuntu
-sudo add-apt-repository ppa:flatpak/stable
-sudo apt update
-sudo apt install flatpak
-sudo apt install gnome-software-plugin-flatpak
+print_section() {
+    echo
+    echo "========================================"
+    echo "$1"
+    echo "========================================"
+    echo
+}
+
+export DEBIAN_FRONTEND=noninteractive
+
+print_section "Flatpak"
+sudo apt-get update
+sudo apt-get install -y flatpak gnome-software-plugin-flatpak
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-# ---------------------------------------------------------------
-# Please, reboot the system
-# ---------------------------------------------------------------
-sleep 600
-# ---------------------------------------------------------------
-# Install Nvidia Drivers
-# ---------------------------------------------------------------
-lspci | grep -e VGA
-lsmod | grep nouveau
-ubuntu-drivers devices
-nvidia-detector
-# ---------------------------------------------------------------
-# Install Platforms
-# ---------------------------------------------------------------
-# Lutris
-flatpak install flathub net.lutris.Lutris
 
-# Steam
-wget http://repo.steampowered.com/steam/archive/precise/steam_latest.deb
-sudo dpkg -i steam_latest.deb
-sudo apt-get install -f
+print_section "GPU info (Nvidia drivers)"
+lspci | grep -i -E "vga|3d" || true
+if lsmod | grep -q nouveau; then
+    echo "The open-source nouveau driver is loaded."
+fi
+if command -v ubuntu-drivers &>/dev/null; then
+    ubuntu-drivers devices || true
+    echo "To install the recommended driver: sudo ubuntu-drivers install"
+fi
 
-# bottles
-flatpak install Bottles
-# ---------------------------------------------------------------
-# Install Libraries
-# ---------------------------------------------------------------
-# Wine
-sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install -y wine64 wine32 libasound2-plugins:i386 libsdl2-2.0-0:i386 libdbus-1-3:i386 libsqlite3-0:i386
+print_section "Platforms (Flatpak): Steam, Lutris, Bottles"
+flatpak install -y --noninteractive flathub \
+    com.valvesoftware.Steam \
+    net.lutris.Lutris \
+    com.usebottles.bottles
 
-# Wine caffe
-wget https://github.com/bottlesdevs/wine/releases/download/caffe-7.20/caffe-7.20-x86_64.tar.xz
+print_section "Wine (32 + 64 bit)"
+sudo dpkg --add-architecture i386
+sudo apt-get update
+sudo apt-get install -y wine64 wine32 \
+    libasound2-plugins:i386 libsdl2-2.0-0:i386 libdbus-1-3:i386 libsqlite3-0:i386
+
+print_section "Done"
+echo "Reboot so Flatpak apps show up in the app menu."
+echo "Bottles downloads its own Wine runners on first start."

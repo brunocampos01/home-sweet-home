@@ -19,8 +19,7 @@ sudo chmod +x initial_install.sh
 | Languages | Python 3 |
 | Containers | Docker, Docker Compose (plugin) |
 | Data | Databricks CLI |
-| IDEs | PyCharm Community (Flatpak), IntelliJ Community |
-| Tools | DBeaver, Postman, Stacer, Spotify |
+| Tools | DBeaver, Postman, GitHub CLI |
 | Package managers | apt, snap, flatpak, pip |
 
 ## Config Files

@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import random
 import secrets
+import threading
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, urlsplit
@@ -76,7 +77,7 @@ def request(method, base, resource="", *, token=None, params=None, data=None,
         time.sleep(max(delay, 2 ** attempt) + random.random())
 
 
-def authorize(client_path, account):
+def authorize(client_path, account, *, offline=False):
     client = json.loads(client_path.read_text(encoding="utf-8"))["installed"]
     verifier = secrets.token_urlsafe(64)
     challenge = urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest())
@@ -107,10 +108,11 @@ def authorize(client_path, account):
             "login_hint": account, "state": state,
             "code_challenge": challenge.decode().rstrip("="),
             "code_challenge_method": "S256",
+            **({"access_type": "offline", "prompt": "consent"} if offline else {}),
         })
         if not webbrowser.open(f"{AUTH}?{query}"):
             raise ValueError("Nao foi possivel abrir o navegador para autorizar o Gmail.")
-        deadline = time.monotonic() + 300
+        deadline = time.monotonic() + 900
         server.timeout = 5
         while not authorization and time.monotonic() < deadline:
             server.handle_request()
@@ -123,6 +125,21 @@ def authorize(client_path, account):
     }, retry=False)
     if not set(SCOPES) <= set(response.get("scope", "").split()):
         raise ValueError("Os dois escopos da Gmail API precisam ser autorizados.")
+    if offline:
+        if not response.get("refresh_token"):
+            raise ValueError("O Google nao concedeu acesso offline.")
+        return {key: client[key] for key in ("client_id", "client_secret")} | {
+            "refresh_token": response["refresh_token"]}
+    return response["access_token"]
+
+
+def refresh(credentials):
+    response = request("POST", TOKEN, form={
+        "grant_type": "refresh_token",
+        **{key: credentials[key] for key in ("client_id", "client_secret", "refresh_token")},
+    })
+    if "scope" in response and not set(SCOPES) <= set(response["scope"].split()):
+        raise ValueError("Permissoes insuficientes. Repita connect.")
     return response["access_token"]
 
 
@@ -179,10 +196,22 @@ def receive_access_token():
 
 
 class Gmail:
-    def __init__(self, token):
+    def __init__(self, token, renew=None):
         self.token = token
+        self.renew = renew
+        self.lock = threading.Lock()
 
     def call(self, method, resource, *, params=None, data=None, retry=True):
+        token = self.token
+        try:
+            return request(method, GMAIL, resource, token=token, params=params,
+                           data=data, retry=retry)
+        except ApiError as error:
+            if error.status != 401 or not self.renew:
+                raise
+        with self.lock:
+            if token == self.token:
+                self.token = self.renew()
         return request(method, GMAIL, resource, token=self.token, params=params,
                        data=data, retry=retry)
 

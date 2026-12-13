@@ -14,7 +14,7 @@ import sys
 import time
 from uuid import uuid4
 
-from api import ApiError, Gmail, authorize, receive_access_token
+from api import ApiError, Gmail, authorize, receive_access_token, refresh
 
 
 RULES = Path(__file__).with_name("rules.json")
@@ -594,9 +594,12 @@ def main():
     parser.add_argument("--account", required=True)
     authorization = parser.add_mutually_exclusive_group(required=True)
     authorization.add_argument("--client", type=Path, help="JSON de cliente OAuth Desktop")
+    authorization.add_argument("--saved", action="store_true", help="Credencial do Windows")
     authorization.add_argument("--playground", action="store_true",
                                help="Recebe um token temporário em 127.0.0.1")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("connect", help="Autoriza e salva acesso renovavel no Windows")
+    commands.add_parser("check", help="Verifica acesso sem modificar a conta")
     commands.add_parser("run", help="Simula e permite aplicar na mesma sessão OAuth")
     commands.add_parser("plan", help="Exporta e simula sem alterar a conta")
     apply = commands.add_parser("apply", help="Aplica uma simulação existente")
@@ -605,11 +608,38 @@ def main():
 
     if args.client and args.client.resolve().is_relative_to(RULES.parents[1].resolve()):
         parser.error("Guarde o JSON do cliente OAuth fora deste repositório.")
-    token = receive_access_token() if args.playground else authorize(args.client, args.account)
-    gmail = Gmail(token)
-    account = gmail.call("GET", "profile")["emailAddress"]
+    connecting = args.command == "connect"
+    if connecting and not args.client:
+        parser.error("connect exige --client com o JSON Desktop")
+    if connecting or args.saved:
+        if os.name != "nt":
+            parser.error("O armazenamento de credenciais requer Windows.")
+        import windows_credentials as vault
+        credentials = (authorize(args.client, args.account, offline=True) if connecting
+                       else vault.load(args.account))
+        gmail = Gmail(refresh(credentials), renew=lambda: refresh(credentials))
+    else:
+        token = receive_access_token() if args.playground else authorize(args.client, args.account)
+        gmail = Gmail(token)
+    for attempt in range(13):
+        try:
+            account = gmail.call("GET", "profile")["emailAddress"]
+            break
+        except ApiError as error:
+            if not connecting or error.reason != "accessNotConfigured" or attempt == 12:
+                raise
+            if attempt == 0:
+                print("Aguardando a ativacao da Gmail API no projeto do cliente.", flush=True)
+            time.sleep(15)
     if account.casefold() != args.account.casefold():
         raise ValueError("A conta OAuth é diferente da conta solicitada.")
+    if args.command in ("check", "connect"):
+        current = inventory(gmail)
+        if connecting:
+            vault.save(account, credentials)
+            print("Credencial salva no Windows.")
+        print(f"API OK: {len(current['labels'])} marcadores, {len(current['filters'])} filtros.")
+        return
     config = load_json(RULES)
     if args.command == "run":
         run_live(gmail, account)

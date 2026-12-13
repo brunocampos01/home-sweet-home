@@ -84,8 +84,27 @@ python -B gmail/manage.py --account YOUR_EMAIL --client PATH_TO_CLIENT_JSON run
 The `plan` command exits after the dry run. Use `apply PATH_TO_PLAN` to apply
 that plan in a new OAuth session. The `--playground` option accepts an access
 token from Google's OAuth 2.0 Playground through a temporary loopback form.
-Authorize `gmail.settings.basic` and `gmail.modify`. OAuth credentials stay in
-memory. Backups, plans, and reports are written under
+Authorize `gmail.settings.basic` and `gmail.modify`. These modes keep OAuth
+tokens in memory.
+
+On Windows, opt into renewable access by running `connect` once with a Desktop
+client from the project where the Gmail API is enabled. Use the same Google
+account for both commands.
+
+```text
+python -B gmail/manage.py --account YOUR_EMAIL --client PATH_TO_CLIENT_JSON connect
+python -B gmail/manage.py --account YOUR_EMAIL --saved check
+```
+
+After checking the account and Gmail settings, `connect` stores the client
+credentials and refresh token in Windows Credential Manager under
+`home-sweet-home/gmail/YOUR_EMAIL`. Access tokens stay in memory. Use
+`--saved` with `plan`, `run` or `apply` to renew access automatically. Repeat
+`connect` if access expires or is revoked. Remove the generic credential in
+Windows to forget it locally and revoke the app in your Google Account to
+withdraw access. Installed Gmail filters continue running independently.
+
+Backups, plans, and reports are written under
 `%LOCALAPPDATA%/home-sweet-home/gmail` on Windows and
 `$XDG_STATE_HOME/home-sweet-home/gmail` on Linux and macOS, with `~/.local/state`
 as the fallback.

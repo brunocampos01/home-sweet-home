@@ -1,7 +1,7 @@
 {
   "labels": [
     "jobs", "jobs/interview", "jobs/onu", "jobs/flutter-nsx", "jobs/empresa",
-    "travel", "exterior", "certifications", "imóveis", "fúria e tradição", "financial/bancos"
+    "travel", "exterior", "certifications", "imóveis", "fúria e tradição", "financial/bancos", "master"
   ],
   "renames": {"Consular": "exterior", "Flutter-NSX": "jobs/flutter-nsx", "imoveis": "imóveis", "Financial/banco": "financial/bancos"},
   "ufsc": "{from:ufsc.br to:ufsc.br cc:ufsc.br \"ufsc.br\" \"UFSC\" \"Universidade Federal de Santa Catarina\"}",
@@ -19,9 +19,23 @@
   ],
   "rules": [
     {
+      "name": "master",
+      "labels": ["master"],
+      "queries": [
+        "{from:ceu.es from:comillas.edu from:cunef.edu from:deusto.es from:ehu.es from:ehu.eus from:esic.edu from:euneiz.com from:gatech.edu from:hesperides.edu.es from:ie.edu from:mondragon.edu from:nebrija.com from:ua.es from:uab.cat from:uah.es from:ual.es from:uam.es from:uaoceu.es from:uax.com from:uax.es from:ub.edu from:ub.es from:ubu.es from:uc3m.es from:uca.es from:ucam.edu from:ucavila.es from:uchceu.es from:ucjc.edu from:uclm.es from:ucm.es from:uco.es from:ucv.es from:udc.es from:udg.edu}",
+        "{from:udg.es from:udima.es from:udit.es from:udl.cat from:udl.es from:uemc.es from:uf3ceu.es from:ufpcanarias.org from:ufv.es from:ugr.es from:uhu.es from:ui1.es from:uib.es from:uic.es from:uie.edu from:uimp.es from:ujaen.es from:uji.es from:ull.es from:uloyola.es from:ulpgc.es from:um.es from:uma.es from:umh.es from:unav.edu from:unav.es from:unavarra.es from:uneatlantico.es from:uned.es from:unex.es from:unia.es from:unican.es from:unileon.es from:uninde.es from:uniovi.es from:unir.net}",
+        "{from:unirioja.es from:universidadatlanticomedio.es from:universidadeuropea.com from:universidadunie.com from:universidadviu.com from:unizar.es from:uoc.edu from:uoc.es from:upc.edu from:upc.es from:upct.es from:upf.edu from:upf.es from:upm.es from:upo.es from:upsa.es from:upv.es from:urjc.es from:url.edu from:url.es from:urv.cat from:us.es from:usal.es from:usc.es from:usc.gal from:usj.es from:uspceu.com from:utamed.es from:uv.es from:uva.es from:uvic-ucc.cat from:uvic.cat from:uvigo.es from:uvigo.gal from:villanueva.edu}"
+      ]
+    },
+    {
       "name": "Banco Inter",
       "labels": ["financial/bancos"],
       "queries": ["{from:inter.co from:bancointer.com.br}"]
+    },
+    {
+      "name": "Nubank",
+      "labels": ["financial/bancos"],
+      "queries": ["from:nubank.com.br"]
     },
     {
       "name": "fúria e tradição",

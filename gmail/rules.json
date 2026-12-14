@@ -1,7 +1,8 @@
 {
   "labels": [
     "jobs", "jobs/interview", "jobs/onu", "jobs/flutter-nsx", "jobs/empresa",
-    "travel", "exterior", "certifications", "imóveis", "fúria e tradição", "financial/bancos", "master"
+    "travel", "exterior", "certifications", "imóveis", "fúria e tradição", "financial", "financial/bancos",
+    "financial/trading", "master"
   ],
   "renames": {"Consular": "exterior", "Flutter-NSX": "jobs/flutter-nsx", "imoveis": "imóveis", "Financial/banco": "financial/bancos"},
   "ufsc": "{from:ufsc.br to:ufsc.br cc:ufsc.br \"ufsc.br\" \"UFSC\" \"Universidade Federal de Santa Catarina\"}",
@@ -29,6 +30,16 @@
       ]
     },
     {
+      "name": "Projeto Os 10%",
+      "labels": ["financial/trading"],
+      "queries": ["from:zoom.us subject:\"Projeto Os 10%\""]
+    },
+    {
+      "name": "B3 e Tesouro Direto",
+      "labels": ["financial"],
+      "queries": ["{from:b3.com.br from:bvmf.com.br from:bmfbovespa.com.br from:tesourodireto.com.br}"]
+    },
+    {
       "name": "Banco Inter",
       "labels": ["financial/bancos"],
       "queries": ["{from:inter.co from:bancointer.com.br}"]
@@ -49,6 +60,7 @@
       "include_trashed": true,
       "queries": [
         "{subject:\"Building a Reliable Remote Development Partnership\" subject:\"Remote Data Testing Engineer opportunity\" subject:\"DataArt is interested in your professional experience\" (from:trafilea.com subject:\"interested in a new opportunity\")}",
+        "from:noreply-verdict@aiprus.com subject:\"Aiprus Software Private Limited\" subject:\"roles picked for you\"",
         "{\"invite you to an interview\" \"interview invitation\" \"schedule your interview\" \"entretien technique\" \"convite para entrevista\" \"agendar sua entrevista\" \"invitación a una entrevista\" \"agendar tu entrevista\" \"technical assessment for\" \"coding assessment for\" \"screening call with\" \"etapa do processo seletivo\" \"siguiente etapa del proceso de selección\"}",
         "{\"your professional experience\" \"seu currículo\" \"tu currículum\" \"your CV\" \"your resume\" \"your availability\" \"sua disponibilidade\" \"tu disponibilidad\"} {\"job opportunity\" \"recruiter\" \"processo seletivo\" \"oportunidade profissional\" \"oferta laboral\" \"proceso de selección\"}",
         "{\"freelance collaboration\" \"development partnership\" \"proposta de parceria profissional\" \"propuesta de colaboración profesional\"} {\"your experience\" \"schedule a call\" \"sua experiência\" \"marcar uma conversa\" \"tu experiencia\" \"agendar una llamada\"}"

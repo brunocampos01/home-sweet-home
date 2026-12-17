@@ -23,6 +23,9 @@
       "name": "master",
       "labels": ["master"],
       "queries": [
+        "from:tecnico.ulisboa.pt \"50%\" propina",
+        "from:uco.es \"Inteligencia Artificial Aplicada\"",
+        "subject:\"Scholarship Inquiry for Brazilian International Applicant\"",
         "{subject:\"UNU-MERIT MSc\" ({from:maastrichtuniversity.nl from:merit.unu.edu} \"UNU-MERIT\" \"MSc\")}",
         "{from:ceu.es from:comillas.edu from:cunef.edu from:deusto.es from:ehu.es from:ehu.eus from:esic.edu from:euneiz.com from:gatech.edu from:hesperides.edu.es from:ie.edu from:mondragon.edu from:nebrija.com from:ua.es from:uab.cat from:uah.es from:ual.es from:uam.es from:uaoceu.es from:uax.com from:uax.es from:ub.edu from:ub.es from:ubu.es from:uc3m.es from:uca.es from:ucam.edu from:ucavila.es from:uchceu.es from:ucjc.edu from:uclm.es from:ucm.es from:uco.es from:ucv.es from:udc.es from:udg.edu}",
         "{from:udg.es from:udima.es from:udit.es from:udl.cat from:udl.es from:uemc.es from:uf3ceu.es from:ufpcanarias.org from:ufv.es from:ugr.es from:uhu.es from:ui1.es from:uib.es from:uic.es from:uie.edu from:uimp.es from:ujaen.es from:uji.es from:ull.es from:uloyola.es from:ulpgc.es from:um.es from:uma.es from:umh.es from:unav.edu from:unav.es from:unavarra.es from:uneatlantico.es from:uned.es from:unex.es from:unia.es from:unican.es from:unileon.es from:uninde.es from:uniovi.es from:unir.net}",
@@ -32,7 +35,8 @@
     {
       "name": "Projeto Os 10%",
       "labels": ["financial/trading"],
-      "queries": ["from:zoom.us subject:\"Projeto Os 10%\""]
+      "include_trashed": true,
+      "queries": ["{from:projetoos10porcento.com.br \"projetoos10porcento.com.br\" \"Projeto Os 10%\" \"Projeto Os 10 por cento\" \"Projeto Os Dez Por Cento\" \"projetoos10porcento\"}"]
     },
     {
       "name": "B3 e Tesouro Direto",
@@ -59,6 +63,7 @@
       "labels": ["jobs", "jobs/interview"], "updates": true, "conversation": true,
       "include_trashed": true,
       "queries": [
+        "from:newsletter@tecla.io subject:\"U.S. Jobs for LATAM Professionals\"",
         "{subject:\"Building a Reliable Remote Development Partnership\" subject:\"Remote Data Testing Engineer opportunity\" subject:\"DataArt is interested in your professional experience\" (from:trafilea.com subject:\"interested in a new opportunity\")}",
         "from:noreply-verdict@aiprus.com subject:\"Aiprus Software Private Limited\" subject:\"roles picked for you\"",
         "{\"invite you to an interview\" \"interview invitation\" \"schedule your interview\" \"entretien technique\" \"convite para entrevista\" \"agendar sua entrevista\" \"invitación a una entrevista\" \"agendar tu entrevista\" \"technical assessment for\" \"coding assessment for\" \"screening call with\" \"etapa do processo seletivo\" \"siguiente etapa del proceso de selección\"}",

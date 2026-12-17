@@ -2,7 +2,7 @@
   "labels": [
     "jobs", "jobs/interview", "jobs/onu", "jobs/flutter-nsx", "jobs/empresa",
     "travel", "exterior", "certifications", "imóveis", "fúria e tradição", "financial", "financial/bancos",
-    "financial/trading", "master"
+    "financial/trading", "master", "games"
   ],
   "renames": {"Consular": "exterior", "Flutter-NSX": "jobs/flutter-nsx", "imoveis": "imóveis", "Financial/banco": "financial/bancos"},
   "ufsc": "{from:ufsc.br to:ufsc.br cc:ufsc.br \"ufsc.br\" \"UFSC\" \"Universidade Federal de Santa Catarina\"}",
@@ -19,6 +19,11 @@
     {"name": "Airbnb", "domains": ["airbnb.com"], "read": false}
   ],
   "rules": [
+    {
+      "name": "Battle.net",
+      "labels": ["games"],
+      "queries": ["from:battle.net"]
+    },
     {
       "name": "master",
       "labels": ["master"],

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Classify and Filter Email"
+  short_description: "Apply Gmail labels and save permanent filters"
+  default_prompt: "Use $classify-and-filter-email to label this Gmail conversation and create a filter for future matches."

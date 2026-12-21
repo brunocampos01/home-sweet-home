@@ -107,6 +107,7 @@
       "name": "jobs",
       "labels": ["jobs"], "updates": true,
       "queries": [
+        "from:jobs@alerts.jobot.com",
         "{from:linkedin.com from:indeed.com from:glassdoor.com from:gupy.io from:lever.co from:greenhouse.io from:workablemail.com from:smartrecruiters.com from:wellfound.com from:remoteok.com from:flexjobs.com} {\"job alert\" \"new jobs\" \"your application\" \"applied for\" \"alerta de vagas\" \"novas vagas\" \"processo seletivo\" candidatura \"alerta de empleo\" \"ofertas de empleo\" \"tu postulación\"}",
         "{\"thank you for applying\" \"we received your application\" \"your application for the position\" \"job application status\" \"recebemos sua candidatura\" \"obrigado por se candidatar\" \"recebemos sua inscrição para a vaga\" \"recibimos tu postulación\" \"hemos recibido tu candidatura\"}",
         "{\"job opportunity\" \"remote role\" \"contract opportunity\" \"freelance opportunity\" \"vaga remota\" \"oportunidade de emprego\" \"estamos contratando\" \"oferta laboral\" \"oportunidad de empleo\" \"vacante remota\"} {\"apply now\" \"send your CV\" \"job description\" \"your experience\" candidatura currículo contratação \"envía tu CV\" postular \"descripción del puesto\"}"

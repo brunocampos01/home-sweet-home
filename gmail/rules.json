@@ -69,6 +69,7 @@
       "include_trashed": true,
       "queries": [
         "from:newsletter@tecla.io subject:\"U.S. Jobs for LATAM Professionals\"",
+        "from:notifications@smartrecruiters.com subject:\"call with recruiter\"",
         "{subject:\"Building a Reliable Remote Development Partnership\" subject:\"Remote Data Testing Engineer opportunity\" subject:\"DataArt is interested in your professional experience\" (from:trafilea.com subject:\"interested in a new opportunity\")}",
         "from:noreply-verdict@aiprus.com subject:\"Aiprus Software Private Limited\" subject:\"roles picked for you\"",
         "{\"invite you to an interview\" \"interview invitation\" \"schedule your interview\" \"entretien technique\" \"convite para entrevista\" \"agendar sua entrevista\" \"invitación a una entrevista\" \"agendar tu entrevista\" \"technical assessment for\" \"coding assessment for\" \"screening call with\" \"etapa do processo seletivo\" \"siguiente etapa del proceso de selección\"}",

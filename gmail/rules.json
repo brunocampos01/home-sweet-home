@@ -129,6 +129,7 @@
       "name": "exterior",
       "labels": ["exterior"], "updates": true,
       "queries": [
+        "from:citas@migracioncolombia.gov.co",
         "{from:itamaraty.gov.br from:mre.gov.br from:cancilleria.gov.co from:esteri.it from:maec.es from:mofa.go.kr} {consular consulado embassy embaixada embajada visa visto apostila apostilla imigração inmigración legalization appointment agendamento cita}",
         "{\"visa application\" \"digital nomad visa\" \"residence permit\" \"solicitação de visto\" \"visto de nômade digital\" \"autorização de residência\" \"solicitud de visado\" \"visa de nómada digital\" \"permiso de residencia\" \"cita consular\" \"agendamento consular\" \"consular appointment\" \"apostila de haia\" \"apostilla de la haya\" \"apostille certificate\"}",
         "{\"travel insurance\" \"international health insurance\" \"medical insurance\" \"expat insurance\" \"seguro viagem\" \"seguro de viagem\" \"seguro médico internacional\" \"seguro saúde internacional\" \"seguro de viaje\"} {\"policy number\" quote quotation coverage apólice cotação cobertura póliza cotización from:genki.world from:safetywing.com from:worldnomads.com from:assistcard.com from:segurospromo.com.br from:bupaglobal.com from:april-international.com from:imglobal.com from:vumigroup.com from:bmicos.com}"
